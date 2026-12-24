@@ -1,0 +1,5 @@
+.claude/
+.DS_Store
+*-PRIVATE*
+*import*.json
+tasting-log-20*.json

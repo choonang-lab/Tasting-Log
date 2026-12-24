@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" data-domain="taste">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasting Log</title>
+<meta name="description" content="Keep short notes and photos of food, wine and spirits, and compare them.">
+<meta name="theme-color" content="#5C6118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tasting">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Archivo for screen titles only; loads without blocking, and falls back to Helvetica Neue -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&display=swap" media="print" onload="this.media='all'">
+<script id="theme-boot">(function(){try{var t=localStorage.getItem('tl_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* ---------- Personal App Kit: tokens (~/app-kit/tokens.css) ---------- */
+/* Personal App Kit — tokens. Generated from tokens.json (design system artifact).
+   Use: copy into the app's <style>, set <html data-domain="health"> (today|health|invest|music|family). */
+:root {
+  --bg: #ECEEEA;
+  --surface: #FFFFFF;
+  --surface-2: #F5F6F3;
+  --line: #DCE0DB;
+  --line-strong: #C9CFC9;
+  --ink: #15191B;
+  --ink-2: #3A4246;
+  --muted: #61696E;
+  --chip: #EFF1EC;
+  --dot: #D7DBD6;
+  --accent-today: #A8562A;
+  --accent-today-soft: #F6E6DA;
+  --accent-health: #2C6A5A;
+  --accent-health-soft: #DCEAE4;
+  --accent-invest: #284B7A;
+  --accent-invest-soft: #E3EAF4;
+  --accent-music: #6B3FA0;
+  --accent-music-soft: #F0E8F7;
+  --accent-family: #8E3B5E;
+  --accent-family-soft: #F6E4EC;
+  --accent: var(--accent-today);
+  --accent-soft: var(--accent-today-soft);
+  --on-accent: #FFFFFF;
+  --good: #2E7D4F;
+  --good-soft: #E0F1E6;
+  --warn: #8F6300;
+  --warn-soft: #FAEFD2;
+  --bad: #B4472F;
+  --bad-soft: #F8E4DD;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --content-max: 560px;
+  --tap-min: 44px;
+  --dot-size: 12px;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111514;
+  --surface: #1A1F1D;
+  --surface-2: #232A27;
+  --line: #2F3633;
+  --line-strong: #434C48;
+  --ink: #E7ECE9;
+  --ink-2: #C4CCC8;
+  --muted: #9AA4A0;
+  --chip: #262D2A;
+  --dot: #3A413E;
+  --accent-today: #E9A06E;
+  --accent-today-soft: #3A2518;
+  --accent-health: #6DBFA6;
+  --accent-health-soft: #1E3832;
+  --accent-invest: #8EB4E8;
+  --accent-invest-soft: #1E2B3D;
+  --accent-music: #B59BE0;
+  --accent-music-soft: #2A2138;
+  --accent-family: #E39BBB;
+  --accent-family-soft: #38202B;
+  --on-accent: #10110F;
+  --good: #6FC892;
+  --good-soft: #1A3023;
+  --warn: #E3B755;
+  --warn-soft: #332912;
+  --bad: #EA8D76;
+  --bad-soft: #3A211B;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111514;
+  --surface: #1A1F1D;
+  --surface-2: #232A27;
+  --line: #2F3633;
+  --line-strong: #434C48;
+  --ink: #E7ECE9;
+  --ink-2: #C4CCC8;
+  --muted: #9AA4A0;
+  --chip: #262D2A;
+  --dot: #3A413E;
+  --accent-today: #E9A06E;
+  --accent-today-soft: #3A2518;
+  --accent-health: #6DBFA6;
+  --accent-health-soft: #1E3832;
+  --accent-invest: #8EB4E8;
+  --accent-invest-soft: #1E2B3D;
+  --accent-music: #B59BE0;
+  --accent-music-soft: #2A2138;
+  --accent-family: #E39BBB;
+  --accent-family-soft: #38202B;
+  --on-accent: #10110F;
+  --good: #6FC892;
+  --good-soft: #1A3023;
+  --warn: #E3B755;
+  --warn-soft: #332912;
+  --bad: #EA8D76;
+  --bad-soft: #3A211B;
+  color-scheme: dark;
+}
+[data-domain="today"] { --accent: var(--accent-today); --accent-soft: var(--accent-today-soft); }
+[data-domain="health"] { --accent: var(--accent-health); --accent-soft: var(--accent-health-soft); }
+[data-domain="invest"] { --accent: var(--accent-invest); --accent-soft: var(--accent-invest-soft); }
+[data-domain="music"] { --accent: var(--accent-music); --accent-soft: var(--accent-music-soft); }
+[data-domain="family"] { --accent: var(--accent-family); --accent-soft: var(--accent-family-soft); }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+
+/* ---------- Personal App Kit: components (~/app-kit/components.css) ---------- */
+/* Personal App Kit components. Every colour comes from tokens.json. */
+.ak{font-family:var(--font-body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.45}
+.ak *{box-sizing:border-box}
+.ak :where(button,select,input,textarea){font:inherit;color:inherit}   /* :where = zero specificity, so one-class component colours (.ak-btn, .ak-tab, .ak-word) win */
+.ak-pad{padding:var(--space-4)}
+/* AppHeader */
+.ak-header{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-2) 2px var(--space-2)}
+.ak-eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.ak-title{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.15;margin:0}
+.ak-word{align-self:flex-start;margin-top:var(--space-2);padding:4px 12px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;border:0}
+/* DailyLine */
+.ak-line{margin-top:var(--space-3);padding:12px 14px 12px 16px;border-radius:14px;background:var(--accent-soft);border-left:4px solid var(--accent);color:var(--ink);font-size:18px;font-weight:650;line-height:1.35}
+.ak-line-h{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+/* Card */
+.ak-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4)}
+.ak-card-h{font-weight:800;font-size:17px;line-height:1.3}
+.ak-card-s{font-size:13px;color:var(--muted);margin-top:2px}
+.ak-row{padding:10px 0;border-top:1px solid var(--line)}
+.ak-row:first-child{border-top:0}
+.ak-row-l{font-weight:600}
+.ak-row-s{font-size:13px;color:var(--muted)}
+/* Button */
+.ak-btns{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.ak-btn{min-height:var(--tap-min);padding:10px 16px;border-radius:var(--radius-md);border:0;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}
+.ak-btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line-strong)}
+.ak-btn.danger{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.ak-btn:focus-visible,.ak-seg:focus-visible,.ak-chip:focus-visible,.ak-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* DoneMissed */
+.ak-segs{display:flex;gap:var(--space-2)}
+.ak-seg{flex:1;min-height:var(--tap-min);border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--chip);font-weight:600;font-size:15px;cursor:pointer}
+.ak-seg.on.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.ak-seg.on.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+/* MinuteChips */
+.ak-chips{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.ak-chip{min-height:var(--tap-min);padding:8px 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--chip);font-weight:600;font-size:14px;cursor:pointer}
+.ak-chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* CheckRow */
+.ak-check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.ak-check:first-child{border-top:0}
+.ak-box{width:22px;height:22px;flex:none;border-radius:var(--radius-sm);border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-weight:800;font-size:14px;margin-top:1px}
+.ak-check.done .ak-box{background:var(--good);border-color:var(--good)}
+.ak-check.done .ak-check-t{color:var(--muted);text-decoration:line-through}
+.ak-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:var(--radius-pill);background:var(--warn-soft);color:var(--warn);font-size:11px;font-weight:700;vertical-align:1px}
+/* DotStrip */
+.ak-dots{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ak-dot{width:var(--dot-size);height:var(--dot-size);border-radius:50%;background:var(--dot);flex:none}
+.ak-dot.g{background:var(--good)}.ak-dot.b{background:var(--bad)}
+.ak-dot.t{outline:2px solid var(--accent);outline-offset:1px}
+.ak-dots .n{margin-left:6px}
+/* TabBar */
+.ak-tabbar{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px}
+.ak-tab{flex:1;min-height:var(--tap-min);background:none;border:0;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;min-width:0;padding:5px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ak-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ak-tab.on{color:var(--accent);background:var(--accent-soft)}
+/* Toast */
+.ak-toast{display:inline-block;padding:9px 16px;border-radius:var(--radius-pill);background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+
+
+/* ---------- this app's accent: olive (domain "taste") ---------- */
+:root{--accent-taste:#5C6118;--accent-taste-soft:#EDEFD6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent-taste:#C5CB78;--accent-taste-soft:#2C2F19}}
+:root[data-theme="dark"]{--accent-taste:#C5CB78;--accent-taste-soft:#2C2F19}
+[data-domain="taste"]{--accent:var(--accent-taste);--accent-soft:var(--accent-taste-soft)}
+
+/* ---------- app ---------- */
+html,body{margin:0;background:var(--bg)}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+#main{max-width:var(--content-max);margin:0 auto;padding:calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) calc(env(safe-area-inset-bottom) + 96px)}
+.stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.stack > *{min-width:0}
+.gap-top{margin-top:var(--space-3)}
+.small{font-size:14px;color:var(--ink-2)}
+.cap{font-size:13px;color:var(--muted)}
+.build{text-align:center;font-size:13px;color:var(--muted);padding:var(--space-4) 0 0}
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.ak-btn.wide{width:100%}
+.ak-btns.two > *{flex:1}
+.ak-seg{min-width:0;padding:6px 4px}
+.ak-seg.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ak-chip{padding:8px 13px}
+.ak-tag.good{background:var(--good-soft);color:var(--ink)}   /* the kit green on this fill is 4.3:1, too faint at 11px */
+.ak-tag.now{background:var(--accent-soft);color:var(--accent)}
+.ak-tag.plain{background:var(--chip);color:var(--muted)}
+.ak-line{margin-top:0;font-size:16px;font-weight:600;width:100%;text-align:left;border-top:0;border-right:0;border-bottom:0;cursor:pointer}
+.link{background:none;border:0;padding:0;min-height:var(--tap-min);min-width:var(--tap-min);font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
+.link.quiet{color:var(--muted);font-weight:500}
+.links{display:flex;gap:var(--space-6);flex-wrap:wrap}
+.msg{margin-top:var(--space-3);padding:10px 12px;border-radius:var(--radius-md);font-size:14px;background:var(--surface-2);color:var(--ink-2);overflow-wrap:anywhere}
+.msg:empty{display:none}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.fld{display:block;margin-top:var(--space-3);min-width:0}
+.fld > span,.lab{display:block;font-size:13px;font-weight:600;color:var(--ink-2)}
+.fld input,.fld textarea,.fld select{display:block;width:100%;min-width:0;min-height:var(--tap-min);padding:10px;margin-top:4px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--surface-2)}
+.fld ::placeholder{color:var(--muted);opacity:1}
+.fld textarea{resize:vertical;line-height:1.4}
+.fld input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;text-align:left}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0}
+.fld input[type=search]{-webkit-appearance:none;appearance:none}
+.fld select{-webkit-appearance:none;appearance:none;text-overflow:ellipsis;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-size:6px 6px;background-position:right 15px center,right 9px center;background-repeat:no-repeat}
+.lab{margin-top:var(--space-3)}
+.lab + .ak-chips,.lab + .ak-segs{margin-top:6px}
+.sub{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--space-3)}
+.lev{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:var(--space-2);margin-top:var(--space-2)}
+.lev .ak-seg{font-size:14px}
+.lev .lab{margin:0}
+.lev .lab + .ak-segs{margin:0}
+#smells{margin-top:6px}
+.rows{margin-top:4px}
+.cmp:first-child{border-top:0}
+:is(.fld input,.fld textarea,.fld select,.link,summary,.row-btn,.pick):focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+details > summary{cursor:pointer;min-height:var(--tap-min);display:flex;align-items:center;gap:var(--space-2);list-style:none}
+details > summary::-webkit-details-marker{display:none}
+.strip:empty + .ak-btns{margin-top:0}
+details > summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+details[open] > summary::after{transform:rotate(-135deg)}
+.ak-card > details > summary{margin:-6px 0 0}
+.ak-card > details:not([open]) > summary{margin-bottom:-6px}
+/* photos */
+.ph{display:block;background:var(--surface-2);object-fit:cover;border-radius:var(--radius-md);color:var(--muted);font-size:12px}
+.strip{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.strip:empty{display:none}
+.shot{position:relative;width:88px}
+.shot .ph{width:88px;height:88px}
+.shot button{width:100%}
+.big .ph{width:100%;height:auto;min-height:120px;max-height:70vh;object-fit:contain}
+.big{display:grid;gap:var(--space-2)}
+span.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+label.ak-btn{position:relative;overflow:hidden}
+label.ak-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+label.ak-btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+/* log */
+.row-btn{display:flex;gap:var(--space-3);align-items:center;width:100%;min-height:64px;padding:10px 0;background:none;border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer}
+.row-btn:first-child{border-top:0}
+.row-btn > .ph{width:60px;height:60px;flex:none}
+.row-btn > div{min-width:0;flex:1;overflow-wrap:anywhere}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glyph svg{width:26px;height:26px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
+.kv:first-child{border-top:0}
+.kv b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+/* compare */
+.cmp-ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2);margin-top:var(--space-3)}
+.cmp-ph .ph{width:100%;height:132px}
+.cmp-ph .cap{margin-top:4px;overflow-wrap:anywhere}
+.cmp{padding:9px 0;border-top:1px solid var(--line)}
+.cmp > b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.cmp > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2);margin-top:3px;font-size:15px}
+.cmp > div > span{overflow-wrap:anywhere;white-space:pre-line;padding:3px 0}
+.cmp.diff > div > span{background:var(--accent-soft);border-radius:8px;padding:3px 8px;font-weight:600}
+.cmp mark{background:var(--accent-soft);color:var(--ink);font-weight:600;border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* learn */
+ul.how{margin:var(--space-2) 0 0;padding-left:20px}
+ul.how li{margin-top:6px}
+.pre{white-space:pre-line}
+.gh-st{font-size:14px;color:var(--ink-2)}
+.gh-st.bad{color:var(--bad)}
+#tabbar{position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom));z-index:5}
+#tabbar .in{display:flex;max-width:var(--content-max);margin:0 auto;width:100%}
+/* on an iPhone the bar would ride on top of the keyboard and take the room you type in */
+@media (pointer:coarse){body:has(:is(textarea,input:not([type=file],[type=date])):focus) #tabbar{display:none}}
+#toast{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:30}
+#toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+</style>
+</head>
+<body class="ak">
+<main id="main"></main>
+<nav class="ak-tabbar" id="tabbar" aria-label="Screens"><div class="in"></div></nav>
+<div id="toast" role="status"><span class="ak-toast"></span></div>
+<script>
+'use strict';
+/* Tasting Log. One short card per dish or drink, with small photo copies. PUBLIC CODE: generic text only,
+   never a name, a place or a real entry. Those live on the phone and in the private data repo
+   (tastings.json, photos/, and plan.json, which this app only reads). See CLAUDE.md. */
+const BUILD = 'v1';
+const W = window;
+const APP = 'tasting-log', KEY = 'tl_data', UIK = 'tl_ui', PLANK = 'tl_plan', PLANAT = 'tl_plan_at', THEME = 'tl_theme';
+const GHK = 'tl_gh', GHH = 'tl_gh_hash', GHAT = 'tl_gh_at';
+const GH_FILE = 'tastings.json', GH_PLAN = 'plan.json', GH_PHOTOS = 'photos/';
+
+/* ---------- what each card asks ----------
+   l: label on the card, s: shorter label when reading it back.
+   t: text | area | seg (pick one) | chips (pick any). diff: compare as a fixed answer, not as free text. */
+const LMH = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']];
+const TASTE = ['rich', 'sweet', 'salty', 'sour', 'bitter', 'spicy', 'fresh', 'heavy', 'clean'];
+const TEXTURE = ['crisp', 'crunchy', 'snappy', 'springy 弹牙', 'tender 嫩', 'flaky 酥', 'firm', 'juicy', 'silky 滑', 'creamy', 'chewy', 'sticky 糯', 'grainy', 'dry', 'oily', 'coating'];
+const SMELLS = {
+  Fruit: ['lemon', 'lime', 'green apple', 'pear', 'peach', 'pineapple', 'strawberry', 'cherry', 'raspberry', 'blackcurrant', 'blackberry', 'plum'],
+  Flowers: ['blossom', 'rose', 'violet'],
+  Green: ['cut grass', 'green pepper', 'mint', 'eucalyptus'],
+  Spice: ['black pepper', 'clove', 'cinnamon', 'liquorice'],
+  Oak: ['vanilla', 'toast', 'smoke', 'coconut', 'cedar'],
+  'Bread and cream': ['bread', 'biscuit', 'butter', 'cream'],
+  Earth: ['mushroom', 'wet leaves', 'leather'],
+  'Dried and nutty': ['raisin', 'fig', 'honey', 'almond', 'caramel']
+};
+const TYPES = [['food', 'Food'], ['wine', 'Wine'], ['spirits', 'Spirits']];
+const AGAIN = [['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']];
+const SCHEMA = {
+  food: [
+    { k: 'aroma', l: 'Aroma', t: 'text', ph: 'Smell it before the first bite' },
+    { h: 'Texture' },
+    { k: 'bite', l: 'First bite', t: 'text', half: 1 }, { k: 'chew', l: 'Chew', t: 'text', half: 1 },
+    { k: 'left', l: 'What it leaves in the mouth', s: 'Left in the mouth', t: 'text' },
+    { k: 'texture', l: 'Texture words', t: 'chips', o: TEXTURE },
+    { h: 'Taste' },
+    { k: 'balance', l: 'Balance', t: 'text', ph: 'What cuts the richness?' },
+    { k: 'taste', l: 'Taste words', t: 'chips', o: TASTE },
+    { k: 'finish', l: 'Finish', t: 'text', ph: 'What stays, and for how long?' }
+  ],
+  wine: [
+    { k: 'grape', l: 'Grape', t: 'text', half: 1, diff: 1 }, { k: 'region', l: 'Place it’s from', s: 'From', t: 'text', half: 1, diff: 1 },
+    { k: 'year', l: 'Year', t: 'text', half: 1, diff: 1 }, { k: 'price', l: 'Price', t: 'text', half: 1, diff: 1 },
+    { k: 'look', l: 'Look', t: 'text', ph: 'Pale or deep, and what colour?' },
+    { h: 'Nose' },
+    { k: 'fam', l: 'First the family', s: 'Smell family', t: 'chips', o: Object.keys(SMELLS) },
+    { k: 'smell', l: 'Then the exact word', s: 'Smells', t: 'chips', from: 'fam' },
+    { k: 'nose', l: 'In your own words', s: 'Nose, own words', t: 'text' },
+    { h: 'In the mouth' },
+    { k: 'sweet', l: 'Sweetness', t: 'seg', o: LMH }, { k: 'acid', l: 'Acidity', t: 'seg', o: LMH }, { k: 'tannin', l: 'Tannin', t: 'seg', o: LMH },
+    { k: 'alcohol', l: 'Alcohol', t: 'seg', o: LMH }, { k: 'body', l: 'Body', t: 'seg', o: LMH },
+    { k: 'finish', l: 'Finish', t: 'seg', o: [['short', 'Short'], ['medium', 'Medium'], ['long', 'Long']] },
+    { h: 'How good is it?' },
+    { k: 'quality', l: 'Quality', t: 'seg', o: [['simple', 'Simple'], ['good', 'Good'], ['very good', 'Very good'], ['superb', 'Superb']], wide: 1 },
+    { k: 'qwhy', l: 'Why?', s: 'Why that quality', t: 'area', ph: 'Balance, length, how many smells, how clear they are' }
+  ],
+  spirits: [
+    { k: 'kind', l: 'Kind', t: 'text', half: 1, diff: 1, ph: 'Whisky, rum, cocktail' }, { k: 'age', l: 'Age', t: 'text', half: 1, diff: 1 },
+    { k: 'strength', l: 'Strength', t: 'text', half: 1, diff: 1, ph: '46%' }, { k: 'cask', l: 'Cask', t: 'text', half: 1, diff: 1, ph: 'Sherry, bourbon' },
+    { k: 'peat', l: 'Peat', t: 'seg', o: [['none', 'None'], ['light', 'Light'], ['heavy', 'Heavy']] },
+    { k: 'water', l: 'Water', t: 'seg', o: [['neat', 'Without'], ['with', 'With'], ['both', 'Both']] },
+    { k: 'nose', l: 'Nose', t: 'text' },
+    { k: 'palate', l: 'Palate', t: 'text' },
+    { k: 'finish', l: 'Finish', t: 'text', ph: 'What stays, and for how long?' }
+  ]
+};
+const SHARED = ['what', 'where', 'who', 'out', 'why'];
+const fields = (type) => SCHEMA[type].filter((f) => f.k);
+const NAME_PH = { food: 'Dish, snack or coffee', wine: 'Name on the label', spirits: 'Name on the bottle or menu' };
+const DETAIL = { food: 'Aroma, texture, balance, finish', wine: 'Look, nose, mouth, quality', spirits: 'Cask, nose, palate, finish' };
+
+/* ---------- built-in lessons: used until a plan.json arrives ---------- */
+const FOCUS = [
+  { k: 'texture', t: 'Texture', how: ['First bite: does it break, snap or give way?', 'Chew: what does it turn into?', 'After: is the mouth clean, coated or dry?'] },
+  { k: 'fat', t: 'Fat', how: ['Fat carries smell and coats the mouth, so flavour lasts longer.', 'Compare a lean piece with a fatty one, side by side.', 'Notice when it turns from rich to heavy.'] },
+  { k: 'balance', t: 'Balance', how: ['Ask what pulls against what: sour or bitter against rich, salt against sweet.', 'Take a sip or a pickle between bites. What changes?', 'A balanced dish still tastes good at the last bite.'] },
+  { k: 'aroma', t: 'Aroma', how: ['Smell it before the first bite. What does it remind you of?', 'Pinch your nose, take a bite, then let go. What arrives when you let go is smell, not taste.', 'Does it taste the way it smelled?'] },
+  { k: 'finish', t: 'Finish', how: ['Swallow, then wait. What is still there?', 'Count slowly. Is it gone by five, or still there at ten?', 'Long is only good if what stays is pleasant.'] }
+];
+const PAIRS = [
+  { k: 'acidity', t: 'Acidity', a: 'Sauvignon Blanc', b: 'Oaked Chardonnay', how: ['Swallow, then notice how much your mouth waters. More water means more acidity.', 'The Sauvignon Blanc usually feels sharper. The Chardonnay usually feels rounder, with vanilla or toast from the oak.'] },
+  { k: 'tannin', t: 'Tannin', a: 'Pinot Noir', b: 'Cabernet Sauvignon', how: ['Tannin is the dry grip on your gums and tongue, like strong black tea.', 'Pinot Noir usually has little. Cabernet Sauvignon usually has a lot. Try both again with a bite of meat.'] },
+  { k: 'climate', t: 'Climate', a: 'French Syrah (northern Rhône)', b: 'Australian Shiraz (Barossa)', how: ['One grape, two names. The Rhône is cooler, Barossa is warmer.', 'Cooler often means more acidity and black pepper. Warmer often means riper, sweeter-smelling fruit, more body and more alcohol.'] }
+];
+const DEFAULT_PLAN = { v: 1, date: null, focus: 'aroma', t: 'Aroma', how: FOCUS[3].how, note: '', pair: '', done: ['texture', 'fat', 'balance'] };
+
+/* ---------- small helpers ---------- */
+let NOW = null;
+const now = () => (NOW ? new Date(NOW) : new Date());
+const pad = (n) => String(n).padStart(2, '0');
+const ds = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const todayStr = () => ds(now());
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ds(d); };
+const isDay = (s) => typeof s === 'string' && /^[12]\d{3}-\d\d-\d\d$/.test(s) && ds(pd(s)) === s;
+const isTime = (s) => typeof s === 'string' && /^\d{4}-\d\d-\d\dT/.test(s) && !isNaN(Date.parse(s));
+const nice = (s) => { const d = pd(s), o = { weekday: 'short', day: 'numeric', month: 'short' }; if (d.getFullYear() !== now().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-GB', o).replace(',', ''); };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
+const $ = (q) => document.querySelector(q);
+const str = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
+const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+function hash(s) {   /* two 32-bit hashes: plenty for a few thousand items */
+  let a = 5381, b = 52711;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (Math.imul(a, 33) ^ c) >>> 0; b = (Math.imul(b, 31) + c) >>> 0; }
+  return a.toString(36) + b.toString(36);
+}
+const newId = (p) => p + now().getTime().toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+const sorted = (o) => (Array.isArray(o) ? o.map(sorted) : isObj(o) ? Object.keys(o).sort().reduce((a, k) => { a[k] = sorted(o[k]); return a; }, {}) : o);
+const canon = (o) => JSON.stringify(sorted(o));
+function toast(m) { const t = $('#toast'); if (!t) return; t.firstChild.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- data ----------
+   D = what is backed up. Everything is keyed by id and has `upd`; a removed item leaves its time in
+   `deleted`, so merging two copies never loses an entry and never brings a deleted one back. */
+const EID = /^e[a-z0-9]{4,40}$/, CID = /^c[a-z0-9]{4,40}$/, PID = /^p[a-z0-9]{4,40}$/;
+function blank() { return { v: 1, app: APP, savedAt: null, entries: {}, pairs: {}, deleted: {} }; }
+const stamp = (o) => (isTime(o.upd) ? o.upd : o.date + 'T00:00:00.000Z');
+const picks = (v, o) => { const a = [...new Set((Array.isArray(v) ? v : []).map(str).filter(Boolean))].slice(0, 60), at = (x) => { const i = o.indexOf(x); return i < 0 ? 999 : i; }; return a.sort((x, y) => at(x) - at(y) || (x < y ? -1 : 1)); };
+const smellsOf = (fam) => [].concat(...(fam || []).map((f) => SMELLS[f] || []));
+const ALLSMELLS = smellsOf(Object.keys(SMELLS));
+function cleanEntry(e) {
+  if (!isObj(e) || !SCHEMA[e.type] || !isDay(e.date) || !str(e.what).trim()) return null;
+  const o = { type: e.type, date: e.date, upd: stamp(e) };
+  o.at = isTime(e.at) ? e.at : o.upd;
+  SHARED.forEach((k) => { const v = str(e[k]).trim(); if (v) o[k] = v; });
+  if (AGAIN.some((a) => a[0] === e.again)) o.again = e.again;
+  fields(e.type).forEach((f) => {
+    if (f.t === 'chips') { const v = picks(e[f.k], f.o || ALLSMELLS); if (v.length) o[f.k] = v; }
+    else if (f.t === 'seg') { if (f.o.some((x) => x[0] === e[f.k])) o[f.k] = e[f.k]; }
+    else { const v = str(e[f.k]).trim(); if (v) o[f.k] = v; }
+  });
+  const ph = [...new Set((Array.isArray(e.photos) ? e.photos : []).filter((p) => typeof p === 'string' && PID.test(p)))];
+  if (ph.length) o.photos = ph;
+  return o;
+}
+function cleanPair(c) {
+  if (!isObj(c) || !isDay(c.date) || !EID.test(str(c.a)) || !EID.test(str(c.b)) || c.a === c.b || !str(c.text).trim()) return null;
+  return { a: c.a, b: c.b, text: str(c.text).trim(), date: c.date, upd: stamp(c) };
+}
+const isOurs = (o) => isObj(o) && o.app === APP && o.v === 1 && isObj(o.entries);
+/* adds what is missing, keeps the newer of two copies, respects removals. Returns {added, changed, bad}. */
+function mergeInto(d, o) {
+  if (!isOurs(o)) throw new Error('That is not a Tasting Log backup');
+  let added = 0, changed = false, bad = 0;
+  const gone = isObj(o.deleted) ? o.deleted : {};
+  Object.keys(gone).forEach((id) => {
+    const at = gone[id]; if (!(EID.test(id) || CID.test(id)) || !isTime(at)) return;
+    if (!d.deleted[id] || d.deleted[id] < at) { d.deleted[id] = at; changed = true; }
+  });
+  [['entries', EID, cleanEntry], ['pairs', CID, cleanPair]].forEach(([k, re, clean]) => {
+    const from = isObj(o[k]) ? o[k] : {};
+    Object.keys(from).forEach((id) => {
+      const b = re.test(id) ? clean(from[id]) : null, a = d[k][id];
+      if (!b) { bad++; return; }
+      if (d.deleted[id] && d.deleted[id] >= b.upd) return;
+      if (!a) { d[k][id] = b; if (k === 'entries') added++; changed = true; }
+      else if (b.upd > a.upd || (b.upd === a.upd && canon(b) > canon(a))) { d[k][id] = b; changed = true; }
+    });
+    Object.keys(d[k]).forEach((id) => { if (d.deleted[id] && d.deleted[id] >= d[k][id].upd) { delete d[k][id]; changed = true; } });
+  });
+  return { added, changed, bad };
+}
+let D = blank(), UI = {}, setAside = false;
+function readKey(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function writeKey(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function load() {
+  D = blank(); UI = {};
+  const r = readKey(KEY);
+  if (r) { try { const o = JSON.parse(r); const m = mergeInto(D, o); D.savedAt = o.savedAt || null; if (m.bad) writeKey(KEY + '_unread', r); } catch (e) { writeKey(KEY + '_unread', r); } }   /* keep an unreadable copy rather than write over it */
+  setAside = !!readKey(KEY + '_unread');
+  try { UI = JSON.parse(readKey(UIK)); if (!isObj(UI)) UI = {}; } catch (e) { UI = {}; }
+  ['draft', 'edit'].forEach((k) => { if (UI[k] && !(isObj(UI[k]) && SCHEMA[UI[k].type] && isObj(UI[k].f) && Array.isArray(UI[k].photos))) delete UI[k]; });
+}
+function persist() { return writeKey(KEY, JSON.stringify(D)); }
+function save() { D.savedAt = now().toISOString(); const ok = persist(); ghSoon(); return ok; }
+function saveUI() { return writeKey(UIK, JSON.stringify(UI)); }
+const entries = () => Object.keys(D.entries).map((id) => Object.assign({ id }, D.entries[id])).sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.at !== b.at ? (a.at < b.at ? 1 : -1) : a.id < b.id ? 1 : -1));
+const pairs = () => Object.keys(D.pairs).map((id) => Object.assign({ id }, D.pairs[id])).filter((c) => D.entries[c.a] && D.entries[c.b]).sort((a, b) => (a.upd < b.upd ? 1 : -1));
+const after = (t) => { const n = now().toISOString(); return t && t >= n ? new Date(Date.parse(t) + 1).toISOString() : n; };   /* a time later than t, even if the clock went back */
+function put(kind, id, item) {   /* nothing leaves the screen until this returns true */
+  const old = D[kind][id], del = D.deleted[id];
+  item.upd = after([old && old.upd, del].filter(Boolean).sort().pop());
+  D[kind][id] = item; delete D.deleted[id];
+  if (save()) return true;
+  if (old) D[kind][id] = old; else delete D[kind][id];
+  if (del) D.deleted[id] = del;
+  return false;
+}
+function drop(id) { const k = id[0] === 'e' ? 'entries' : 'pairs', it = D[k][id]; if (!it) return; const t = now().toISOString(); delete D[k][id]; D.deleted[id] = t > it.upd ? t : it.upd; }
+function removeEntry(id) {
+  const e = D.entries[id]; if (!e) return [];
+  Object.keys(D.pairs).forEach((c) => { if (D.pairs[c].a === id || D.pairs[c].b === id) drop(c); });
+  drop(id); save();
+  return e.photos || [];
+}
+const pairId = (a, b) => 'c' + hash([a, b].sort().join('+'));
+
+/* ---------- search ---------- */
+const flat = (s) => str(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function hay(e) {
+  const v = SHARED.map((k) => e[k]).concat(e.type, nice(e.date), e.again ? 'again ' + e.again : '');
+  fields(e.type).forEach((f) => { const x = e[f.k]; if (!x) return; v.push(Array.isArray(x) ? x.join(' ') : f.t === 'seg' ? x + ' ' + f.l : x); });
+  return flat(v.filter(Boolean).join(' \n '));
+}
+function search(q, type) { const w = flat(q).split(/\s+/).filter(Boolean); return entries().filter((e) => (!type || e.type === type) && w.every((x) => hay(e).includes(x))); }
+
+/* ---------- compare: fixed answers are marked when they differ, free text is only shown ---------- */
+const segName = (f, v) => { const x = f.o.find((y) => y[0] === v); return x ? x[1] : ''; };
+const shown = (f, v) => (!v || (Array.isArray(v) && !v.length) ? '' : f.t === 'seg' ? segName(f, v) : Array.isArray(v) ? v.join(', ') : v);
+function compare(a, b) {
+  const all = fields(a.type).concat({ k: 'out', l: 'What stood out', t: 'text' }, { k: 'again', l: 'Again', t: 'seg', o: AGAIN }, { k: 'why', l: 'Because', t: 'text' });
+  const rows = all.map((f) => {
+    const x = a[f.k], y = b[f.k], r = { k: f.k, l: f.s || f.l, a: shown(f, x), b: shown(f, y), kind: f.t === 'chips' ? 'words' : f.t === 'seg' || f.diff ? 'fixed' : 'text' };
+    if (r.kind === 'words') { const A = x || [], B = y || []; r.onlyA = A.filter((w) => !B.includes(w)); r.onlyB = B.filter((w) => !A.includes(w)); r.both = A.filter((w) => B.includes(w)); r.diff = !!(A.length && B.length && r.onlyA.length + r.onlyB.length); }
+    else r.diff = r.kind === 'fixed' && !!r.a && !!r.b && flat(r.a) !== flat(r.b);
+    return r;
+  }).filter((r) => r.a || r.b);
+  const known = rows.filter((r) => r.kind !== 'text' && r.a && r.b);
+  return { rows, differ: known.filter((r) => r.diff).map((r) => r.l), same: known.filter((r) => !r.diff).map((r) => r.l) };
+}
+
+/* ---------- the weekly plan (plan.json, written by Claude, only read here) ---------- */
+const lines = (v) => (Array.isArray(v) ? v.map(str).filter(Boolean) : str(v) ? str(v).split('\n').filter(Boolean) : []);
+function cleanPlan(o) {
+  if (!isObj(o) || o.v !== 1 || !str(o.focus).trim()) return null;
+  const key = flat(o.focus).trim(), F = FOCUS.find((f) => f.k === key), i = FOCUS.indexOf(F), how = lines(o.how);
+  if (!F && !how.length) return null;   /* a new focus needs its own lines */
+  return {
+    v: 1, date: isDay(o.date) ? o.date : null, focus: key, t: str(o.title).trim() || (F ? F.t : str(o.focus).trim()), how: how.length ? how : F.how,
+    note: lines(o.note).join('\n'), pair: PAIRS.some((p) => p.k === o.pair) ? o.pair : '',
+    done: Array.isArray(o.done) ? o.done.map((x) => flat(x).trim()).filter((k) => k !== key) : FOCUS.slice(0, F ? i : 3).map((f) => f.k)
+  };
+}
+let planBad = false;
+function plan() { try { return cleanPlan(JSON.parse(readKey(PLANK))) || DEFAULT_PLAN; } catch (e) { return DEFAULT_PLAN; } }
+function focusList(P) {
+  const l = FOCUS.map((f) => ({ k: f.k, t: f.k === P.focus ? P.t : f.t, st: f.k === P.focus ? 'now' : P.done.includes(f.k) ? 'done' : '' }));
+  if (!l.some((f) => f.k === P.focus)) l.push({ k: P.focus, t: P.t, st: 'now' });
+  const nx = l.find((f) => !f.st); if (nx) nx.st = 'next';
+  return l;
+}
+
+/* ---------- photo store: IndexedDB, never localStorage ----------
+   full: the 1,280px copy · thumb: a small one for lists · meta: {id, w, h, size, up, draft}, held in META.
+   Bytes are kept as ArrayBuffers (older iPhones lose Blobs). `up` names the repo that already has it. */
+const META = new Map();
+let photosOff = false;
+const idb = {
+  db: null,
+  open() {
+    return this.db || (this.db = new Promise((ok, no) => {
+      const q = indexedDB.open('tasting-log', 1);
+      q.onupgradeneeded = () => { q.result.createObjectStore('full'); q.result.createObjectStore('thumb'); q.result.createObjectStore('meta', { keyPath: 'id' }); };
+      q.onsuccess = () => { const d = q.result; d.onversionchange = () => { d.close(); this.db = null; }; d.onclose = () => { this.db = null; }; ok(d); };
+      q.onerror = () => no(q.error);
+    }).catch((e) => { this.db = null; throw e; }));
+  },
+  /* run(tx) → a request or nothing. Resolves once the whole transaction is safely written. */
+  async tx(stores, mode, run, again) {
+    try {
+      const d = await this.open();
+      return await new Promise((ok, no) => {
+        const t = d.transaction(stores, mode), q = run(t);
+        t.oncomplete = () => ok(q ? q.result : undefined);
+        t.onabort = t.onerror = () => no(t.error || new Error('photo storage failed'));
+      });
+    } catch (e) {
+      /* the iPhone can drop the connection while the app is in the background: open it again, once */
+      if (again || (e && /Quota/i.test(e.name || ''))) throw e;
+      this.db = null; return this.tx(stores, mode, run, true);
+    }
+  },
+  all() { return this.tx(['meta'], 'readonly', (t) => t.objectStore('meta').getAll()); },
+  get(kind, id) { return this.tx([kind], 'readonly', (t) => t.objectStore(kind).get(id)); },
+  add(m, full, thumb) { return this.tx(['full', 'thumb', 'meta'], 'readwrite', (t) => { t.objectStore('full').put(full, m.id); t.objectStore('thumb').put(thumb, m.id); t.objectStore('meta').put(m); }); },
+  meta(m) { return this.tx(['meta'], 'readwrite', (t) => { t.objectStore('meta').put(m); }); },
+  del(id) { return this.tx(['full', 'thumb', 'meta'], 'readwrite', (t) => { ['full', 'thumb', 'meta'].forEach((s) => t.objectStore(s).delete(id)); }); }
+};
+let store = idb;
+async function addPhoto(id, p, up, draft) {
+  const m = { id, w: p.w, h: p.h, size: p.full.byteLength, up: up || '', draft: !!draft, at: now().toISOString() };
+  await store.add(m, p.full, p.thumb); META.set(id, m);
+}
+async function setMeta(id, ch) { const m = META.get(id); if (!m) return; const n = Object.assign({}, m, ch); await store.meta(n); META.set(id, n); }
+async function dropPhotos(ids) {
+  for (const id of ids || []) {
+    META.delete(id); [THUMB, FULL].forEach((c) => { if (c.has(id)) { URL.revokeObjectURL(c.get(id)); c.delete(id); } });
+    try { await store.del(id); } catch (e) {}
+  }
+}
+const usedPhotos = () => new Set([].concat(...Object.keys(D.entries).map((id) => D.entries[id].photos || [])));
+const openPhotos = () => new Set([].concat(...['draft', 'edit'].map((k) => (UI[k] && UI[k].photos) || [])));
+/* tidy up photos attached to a card that was never saved. Saved photos are never touched here. */
+async function sweep() {
+  if (setAside) return;
+  const used = usedPhotos(), open = openPhotos();
+  await dropPhotos([...META.values()].filter((m) => m.draft && !used.has(m.id) && !open.has(m.id)).map((m) => m.id));
+}
+async function loadPhotos() {
+  try { META.clear(); (await store.all()).forEach((m) => META.set(m.id, m)); photosOff = false; await sweep(); } catch (e) { photosOff = true; }
+}
+
+/* ---------- making the small copy ---------- */
+const LONG = 1280, SMALL = 400, TARGET = 230 * 1024;
+const fit = (w, h, max) => { const s = Math.min(1, max / Math.max(w, h)); return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) }; };
+/* Re-encoding already drops location and camera data. This also cuts every info block out of the file
+   itself, so it holds on any phone: only the JFIF header, the colour profile and the picture stay. */
+function stripJpeg(buf) {
+  const b = new Uint8Array(buf); if (b[0] !== 0xff || b[1] !== 0xd8) throw new Error('not a JPEG');
+  const keep = [b.subarray(0, 2)]; let i = 2;
+  while (i + 4 <= b.length) {
+    if (b[i] !== 0xff) throw new Error('damaged JPEG');
+    const m = b[i + 1]; if (m === 0xff) { i++; continue; }
+    if (m === 0xda || m === 0xd9) { keep.push(b.subarray(i)); i = -1; break; }
+    const len = (b[i + 2] << 8) | b[i + 3], end = i + 2 + len; if (len < 2 || end > b.length) throw new Error('damaged JPEG');
+    const icc = m === 0xe2 && String.fromCharCode(...b.subarray(i + 4, i + 15)) === 'ICC_PROFILE';
+    if (!((m >= 0xe1 && m <= 0xef && !icc) || m === 0xfe)) keep.push(b.subarray(i, end));
+    i = end;
+  }
+  if (i !== -1) throw new Error('damaged JPEG');
+  const out = new Uint8Array(keep.reduce((n, x) => n + x.length, 0)); let at = 0;
+  keep.forEach((x) => { out.set(x, at); at += x.length; });
+  return out.buffer;
+}
+const isJpeg = (buf) => { const b = new Uint8Array(buf || new ArrayBuffer(0)); return b.length > 100 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff; };
+function openImage(blob) {   /* an <img> reads whatever the phone can (HEIC on an iPhone) and turns it the right way up */
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(blob), im = new Image();
+    im.onload = () => ok({ im, w: im.naturalWidth, h: im.naturalHeight, close: () => { im.src = ''; URL.revokeObjectURL(u); } });
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error('unreadable')); };
+    im.src = u;
+  });
+}
+function draw(src, max) {
+  const s = fit(src.w, src.h, max), c = document.createElement('canvas'); c.width = s.w; c.height = s.h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, s.w, s.h); x.imageSmoothingQuality = 'high'; x.drawImage(src.im, 0, 0, s.w, s.h);
+  return c;
+}
+const encode = (c, q) => new Promise((ok, no) => c.toBlob((b) => (b ? b.arrayBuffer().then(ok, no) : no(new Error('no room to prepare it'))), 'image/jpeg', q));
+async function shrink(blob) {
+  const src = await openImage(blob);
+  try {
+    if (!src.w || !src.h) throw new Error('unreadable');
+    const c = draw(src, LONG); let full;
+    for (const q of [0.82, 0.72, 0.62, 0.5, 0.4]) { full = await encode(c, q); if (full.byteLength <= TARGET) break; }
+    const t = draw(src, SMALL), thumb = await encode(t, 0.7), out = { w: c.width, h: c.height, full: stripJpeg(full), thumb: stripJpeg(thumb) };
+    c.width = t.width = 0;   /* hand the memory back now: iPhones are strict about it */
+    return out;
+  } finally { src.close(); }
+}
+const full = (e) => /Quota/i.test((e && e.name) || '');
+/* adds picked files to a card, one at a time. The words are never at risk: they are saved separately. */
+let working = 0, addQ = Promise.resolve();
+function addFiles(card, files) {
+  const list = [...files]; if (!list.length) return addQ;
+  working += list.length; PHMSG = ''; drawPhotos();
+  addQ = addQ.then(async () => {
+    const bad = [];
+    for (const f of list) {
+      try {
+        const p = await shrink(f), id = newId('p');
+        await addPhoto(id, p, '', true);
+        if (UI.draft === card || UI.edit === card) { card.photos.push(id); saveUI(); } else await dropPhotos([id]);
+      } catch (e) { bad.push(full(e) ? 'full' : e && e.message === 'unreadable' ? 'read' : 'other'); }
+      working--; drawPhotos();
+    }
+    PHMSG = bad.includes('full') ? 'This phone is out of room for photos. Your words are safe. Free some space, then add the photo again.'
+      : bad.includes('read') ? plural(bad.length, 'photo') + ' could not be read. Your words are safe. Try a different photo.'
+      : bad.length ? plural(bad.length, 'photo') + ' could not be kept on this phone. Your words are safe. Try again.' : '';
+    drawPhotos();
+  });
+  return addQ;
+}
+
+/* ---------- showing photos ---------- */
+const THUMB = new Map(), FULL = new Map(); let PHMSG = '';
+const imgAttrs = (cls, alt) => `class="ph ${cls || ''}" alt="${esc(alt || 'Photo')}"`;
+function img(id, kind, cls, alt) {
+  const c = kind === 'full' ? FULL : THUMB, m = META.get(id);
+  if (!m) return `<span class="ph ${cls || ''}">Photo not here yet</span>`;
+  const size = kind === 'full' ? ` width="${m.w}" height="${m.h}"` : '';
+  return c.has(id) ? `<img ${imgAttrs(cls, alt)}${size} src="${c.get(id)}">` : `<img ${imgAttrs(cls, alt)}${size} data-ph="${id}" data-kind="${kind}">`;
+}
+async function hydrate() {
+  for (const el of document.querySelectorAll('img[data-ph]')) {
+    const id = el.dataset.ph, kind = el.dataset.kind, c = kind === 'full' ? FULL : THUMB; el.removeAttribute('data-ph');
+    try {
+      if (!c.has(id)) { const b = await store.get(kind, id); if (!b) throw new Error('missing'); if (!c.has(id)) c.set(id, URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))); }
+      el.src = c.get(id);
+    } catch (e) { el.alt = 'Photo could not be opened'; }
+  }
+}
+function freeFull() { FULL.forEach((u) => URL.revokeObjectURL(u)); FULL.clear(); }
+
+/* ---------- backup file: words only, or with the photos inside ---------- */
+const backupObj = () => JSON.parse(JSON.stringify(D));
+function b64bytes(u) { let r = ''; for (let i = 0; i < u.length; i += 0x8000) r += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(r); }
+function bytes64(s) { const b = atob(s.replace(/\s/g, '')), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function fileParts(withPhotos) {
+  const text = JSON.stringify(backupObj(), null, 1); if (!withPhotos) return [text];
+  const parts = [text.replace(/\s*\}$/, ',\n "photos": {')]; let n = 0;
+  for (const id of usedPhotos()) { const b = META.has(id) && (await store.get('full', id)); if (b) parts.push((n++ ? ',' : '') + '\n  "' + id + '": "' + b64bytes(new Uint8Array(b)) + '"'); }
+  parts.push('\n }\n}'); return parts;
+}
+async function saveFile(withPhotos) {
+  let parts; try { parts = await fileParts(withPhotos); } catch (e) { toast('Photos could not be read'); return; }
+  const name = 'tasting-log-' + todayStr() + (withPhotos ? '-with-photos' : '') + '.json';
+  try {
+    const f = new File(parts, name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); toast('Backup saved'); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }   /* anything else: fall back to a plain download */
+  const url = URL.createObjectURL(new Blob(parts, { type: 'application/json' })), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast('Backup downloaded');
+}
+/* the one restore path (file and GitHub): keeps what is here, adds what is missing */
+function mergeIn(o) {
+  const was = canon(D), m = mergeInto(D, o);
+  if (m.changed && !save()) { D = JSON.parse(was); throw new Error('This phone has no room for it. Nothing was changed'); }
+  return m;
+}
+async function restoreText(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { throw new Error('That file is damaged or not a backup. Nothing was changed'); }
+  const m = mergeIn(o); let ph = 0, lost = 0; const used = usedPhotos();
+  for (const id of Object.keys(isObj(o.photos) ? o.photos : {})) {
+    if (!PID.test(id) || !used.has(id) || META.has(id)) continue;
+    try { const u = bytes64(str(o.photos[id])); if (!isJpeg(u.buffer)) throw new Error('bad'); await keepFull(id, u.buffer, ''); ph++; } catch (e) { lost++; }
+  }
+  return restoredMsg(m, ph, lost);
+}
+function restoredMsg(m, ph, lost) {
+  const p = []; if (m.added) p.push(plural(m.added, 'entry', 'entries')); if (ph) p.push(plural(ph, 'photo'));
+  return (p.length ? 'Restored: ' + p.join(' and ') + ' added.' : m.changed ? 'Restored: newer details added.' : 'Nothing to add. This phone already has it all.') +
+    (m.bad ? ' ' + plural(m.bad, 'item') + ' could not be read and ' + (m.bad === 1 ? 'was' : 'were') + ' left out.' : '') + (lost ? ' ' + plural(lost, 'photo') + ' could not be read or kept.' : '');
+}
+/* a full copy that came from a backup: make its small one here */
+async function keepFull(id, buf, up) {
+  const src = await openImage(new Blob([buf], { type: 'image/jpeg' }));
+  try { const t = draw(src, SMALL), thumb = stripJpeg(await encode(t, 0.7)); t.width = 0; await addPhoto(id, { w: src.w, h: src.h, full: buf, thumb }, up, false); } finally { src.close(); }
+}
+
+/* ---------- GitHub: tastings.json and photos out, plan.json in ----------
+   A PRIVATE repo through the contents API, with a token that lives only in tl_gh on this phone.
+   Every push first merges what GitHub holds, so an empty or older phone can't wipe the copy there.
+   Words go first, then photos, one after another; each photo is sent once and never again. */
+let ghBusy = false, ghAgain = false, ghT = null, ghMsg = '', ghBad = false, GAP = 700;
+const APP_REPO_MSG = 'That is the public app repo. Use the private one ending in -data.';
+function ghCfg() { try { const g = JSON.parse(readKey(GHK)); return isObj(g) ? g : {}; } catch (e) { return {}; } }
+const ghOn = (g) => { g = g || ghCfg(); return !!(g.owner && g.repo && g.token); };
+/* accepts "repo", "owner/repo" or a pasted link; GitHub names are case-insensitive */
+function repoName(s) { const p = str(s).trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/[?#].*$/, '').replace(/\/+$/, '').split('/'); return { owner: p.length > 1 ? p[0] : '', repo: (p.length > 1 ? p[1] : p[0]).replace(/\.git$/i, '') }; }
+const isAppRepo = (r) => repoName(r).repo.toLowerCase() === APP;
+const repoKey = (g) => (g.owner + '/' + g.repo).toLowerCase();
+const ghBase = (g) => 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo);
+const ghHdr = (g, raw) => ({ Authorization: 'Bearer ' + g.token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+const ghErr = (st) => ({ 401: 'the token was rejected (expired or mistyped)', 403: 'the token can’t write to this repo, or GitHub asked for a pause', 404: 'repo not found, or the token does not cover it', 409: 'two backups at once, will retry', 422: 'GitHub refused the file', 429: 'GitHub asked for a pause' })[st] || 'GitHub error ' + st;
+const errText = (e) => (e && e.name === 'TypeError' ? 'no connection' : str(e && e.message).replace(/\.$/, '') || 'something went wrong');   /* fetch throws a TypeError when the line drops */
+const b64e = (s) => b64bytes(new TextEncoder().encode(s)), b64d = (s) => new TextDecoder().decode(bytes64(s));
+const ghAgo = (iso) => { const d = new Date(iso); return (ds(d) === todayStr() ? 'today' : nice(ds(d))) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+function ghIdle() { if (!ghOn()) return 'Off. Entries and photos are on this phone only.'; const at = readKey(GHAT); return 'On.' + (at ? ' Last backup: ' + ghAgo(at) + '.' : ' Not backed up yet.'); }
+function ghSay(m, bad) { ghMsg = m; ghBad = !!bad; const el = $('#ghStat'); if (el) { el.textContent = m; el.className = 'gh-st gap-top' + (bad ? ' bad' : ''); } }
+/* refuses the app's own repo by name, and any repo GitHub says is public */
+async function ghSafe(g) {
+  if (isAppRepo(g.repo)) throw new Error(APP_REPO_MSG);
+  const r = await fetch(ghBase(g) + '?t=' + Date.now(), { headers: ghHdr(g), cache: 'no-store' });
+  if (!r.ok) throw new Error(ghErr(r.status));
+  if ((await r.json()).private !== true) throw new Error('that repo is public. Use a private one');
+}
+async function ghGet(g, file) {
+  const u = ghBase(g) + '/contents/' + file, r = await fetch(u + '?t=' + Date.now(), { headers: ghHdr(g), cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(ghErr(r.status));
+  const j = await r.json(); let txt;
+  if (j.content && j.encoding === 'base64') txt = b64d(j.content);
+  else { const r2 = await fetch(u + '?raw=' + Date.now(), { headers: ghHdr(g, true), cache: 'no-store' }); if (!r2.ok) throw new Error(ghErr(r2.status)); txt = await r2.text(); }
+  let data = null; try { data = JSON.parse(txt); } catch (e) {}
+  return { sha: j.sha, data };
+}
+function ghPut(g, file, content, msg, sha) {
+  const body = { message: msg, content }; if (sha) body.sha = sha;
+  return fetch(ghBase(g) + '/contents/' + file, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHdr(g)), body: JSON.stringify(body) });
+}
+const sameData = (o) => hash(canon(Object.assign({}, o, { savedAt: null })));   /* the data without its timestamp */
+const pushKey = () => sameData(backupObj()) + '|' + repoKey(ghCfg());
+function ghSoon() { if (!ghOn()) return; clearTimeout(ghT); ghT = setTimeout(() => ghPush(false), 8000); }
+async function putFile(g, file, make, msg) {   /* make(current) → text, or null for "no change needed" */
+  for (let a = 0; a < 3; a++) {
+    const cur = await ghGet(g, file), text = make(cur);
+    if (text === null) return;
+    const r = await ghPut(g, file, b64e(text), msg, cur && cur.sha);
+    if (r.ok) return;
+    if (r.status !== 409 && r.status !== 422) throw new Error(ghErr(r.status));
+  }
+  throw new Error('GitHub was busy, it will try again');
+}
+async function ghPush(force) {
+  const g = ghCfg();
+  if (!ghOn(g)) return;
+  if (navigator.onLine === false) { if (force) ghSay('No internet. It will back up later.', true); return; }
+  if (ghBusy) { ghAgain = true; return; }
+  if (!force && readKey(GHH) === pushKey()) return photoSync();
+  ghBusy = true; ghSay('Backing up…');
+  let merged = false, key = '', fine = false;
+  try {
+    await ghSafe(g);
+    await putFile(g, GH_FILE, (cur) => {
+      if (cur) { if (!isOurs(cur.data)) throw new Error('tastings.json there is not from this app, so it was left alone'); if (mergeInto(D, cur.data).changed) { merged = true; persist(); } }
+      const b = backupObj(); key = pushKey();
+      return cur && sameData(cur.data) === sameData(b) ? null : JSON.stringify(b, null, 1);
+    }, 'Backup ' + now().toISOString());
+    writeKey(GHH, key); writeKey(GHAT, now().toISOString()); fine = true;
+    ghSay('Backed up ' + ghAgo(now().toISOString()) + '.');
+  } catch (e) { ghSay('Backup failed: ' + errText(e) + '.', true); }
+  finally {
+    ghBusy = false; if (merged) softRender();
+    if (ghAgain) { ghAgain = false; setTimeout(() => ghPush(false), 1000); }
+  }
+  if (fine) await photoSync(true);
+}
+
+/* ---------- photos: a queue that is worked out from the data, so it can't be lost ---------- */
+let phBusy = false, phT = null, phErr = ''; const notThere = new Set();
+function waiting() {
+  const g = ghCfg(), key = repoKey(g), used = [...usedPhotos()];
+  return { up: ghOn(g) ? used.filter((id) => META.has(id) && META.get(id).up !== key) : [], down: ghOn(g) && !photosOff ? used.filter((id) => !META.has(id) && !notThere.has(id)) : [], lost: used.filter((id) => !META.has(id) && notThere.has(id)) };
+}
+function phLine() {
+  const w = waiting(), p = [];
+  if (w.up.length) p.push(plural(w.up.length, 'photo') + ' waiting to back up');
+  if (w.down.length) p.push(plural(w.down.length, 'photo') + ' to fetch');
+  if (w.lost.length) p.push(plural(w.lost.length, 'photo') + ' not in the backup');
+  if (photosOff) p.push('photo storage is off on this phone');
+  if (!p.length) return ghOn() && usedPhotos().size ? 'All ' + plural(usedPhotos().size, 'photo') + ' backed up.' : '';
+  const s = p.join(' · ') + (phErr && w.up.length + w.down.length ? '. Stopped: ' + phErr : '') + '.';
+  return s[0].toUpperCase() + s.slice(1);
+}
+function phSay() { const el = $('#phStat'); if (el) el.textContent = phLine(); }
+async function sendPhoto(g, id) {
+  const b = await store.get('full', id); if (!b) { META.delete(id); return; }
+  const file = GH_PHOTOS + id + '.jpg', content = b64bytes(new Uint8Array(b));
+  for (let a = 0; a < 3; a++) {
+    const r = await ghPut(g, file, content, 'Photo ' + id);
+    if (r.ok) return setMeta(id, { up: repoKey(g) });
+    if (r.status === 422) {   /* already there: the last try got through but its answer never came back */
+      const h = await fetch(ghBase(g) + '/contents/' + file + '?t=' + Date.now(), { headers: ghHdr(g), cache: 'no-store' });
+      if (h.ok && (await h.json()).size === b.byteLength) return setMeta(id, { up: repoKey(g) });
+      throw Object.assign(new Error(ghErr(422)), { skip: true });
+    }
+    if (r.status !== 409) throw new Error(ghErr(r.status));
+    await nap(GAP);
+  }
+  throw new Error(ghErr(409));
+}
+async function fetchPhoto(g, id) {
+  const r = await fetch(ghBase(g) + '/contents/' + GH_PHOTOS + id + '.jpg?raw=' + Date.now(), { headers: ghHdr(g, true), cache: 'no-store' });
+  if (r.status === 404) { notThere.add(id); return; }
+  if (!r.ok) throw new Error(ghErr(r.status));
+  const b = await r.arrayBuffer(); if (!isJpeg(b)) { notThere.add(id); return; }
+  try { await keepFull(id, b, repoKey(g)); } catch (e) { if (full(e)) throw new Error('this phone is out of room'); notThere.add(id); }
+}
+async function photoSync(checked) {
+  const g = ghCfg(); clearTimeout(phT);
+  if (phBusy || !ghOn(g) || navigator.onLine === false) return phSay();
+  let w = waiting(), got = 0; if (!w.up.length && !w.down.length) return phSay();
+  phBusy = true; phErr = '';
+  const key = repoKey(g), tried = new Set();
+  try {
+    if (!checked) await ghSafe(g);
+    for (;;) {   /* look again each time: photos may be added or removed meanwhile */
+      if (repoKey(ghCfg()) !== key || !ghOn()) break;
+      w = waiting();
+      const up = w.up.find((id) => !tried.has(id)), down = up ? null : w.down.find((id) => !tried.has(id));
+      if (!up && !down) break;
+      tried.add(up || down);
+      try { if (up) await sendPhoto(g, up); else { await fetchPhoto(g, down); got++; } }
+      catch (e) { if (!e || !e.skip) throw e; phErr = e.message; }   /* one refused photo must not hold up the rest */
+      phSay(); await nap(GAP);
+    }
+  } catch (e) { phErr = errText(e); phT = setTimeout(() => photoSync(), 12e4); }
+  finally { phBusy = false; phSay(); if (got) softRender(); }
+}
+async function planFetch(force) {
+  const g = ghCfg(); if (!ghOn(g) || isAppRepo(g.repo) || navigator.onLine === false) return;
+  if (!force && Date.now() - (+readKey(PLANAT) || 0) < 30 * 6e4) return;
+  try {
+    const r = await ghGet(g, GH_PLAN); writeKey(PLANAT, String(Date.now()));
+    if (!r) return;
+    const P = cleanPlan(r.data), was = planBad; planBad = !P;
+    const text = P && JSON.stringify(r.data);
+    if (P && text !== readKey(PLANK)) { writeKey(PLANK, text); softRender(); } else if (was !== planBad) softRender();
+  } catch (e) {}
+}
+/* the three boxes. The app's own repo is refused before anything is stored. */
+function ghVals() {
+  const g = ghCfg(), n = repoName($('#gh-repo').value), t = $('#gh-token').value.trim();
+  if (isAppRepo(n.repo)) { ghSay(APP_REPO_MSG, true); return null; }
+  g.owner = n.owner || $('#gh-owner').value.trim(); g.repo = n.repo; if (t) g.token = t;
+  if (!ghOn(g)) { ghSay('Fill in account, repo and token.', true); return null; }
+  writeKey(GHK, JSON.stringify(g)); return g;
+}
+async function ghSave() { if (!ghVals()) return; ghMsg = ''; render(); notThere.clear(); await Promise.all([ghPush(true), planFetch(true)]); }
+async function ghRestore() {
+  const g = ghVals(); if (!g) return;
+  ghSay('Reading GitHub…');
+  try {
+    const cur = await ghGet(g, GH_FILE);
+    if (!cur) { ghSay('No backup in that repo yet.'); return; }
+    if (!isOurs(cur.data)) { ghSay('tastings.json there is not a Tasting Log backup.', true); return; }
+    const m = mergeIn(cur.data); notThere.clear(); await planFetch(true);
+    ghMsg = restoredMsg(m, 0, 0); ghBad = false; render(); await photoSync();
+  } catch (e) { ghSay('Restore failed: ' + errText(e) + '.', true); }
+}
+
+/* ---------- screens ---------- */
+let tab = 'add', view = null, armed = null, MSG = '', shownMany = 40, REST = '';
+const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const TABS = [['add', 'Add', svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>')],
+  ['log', 'Log', svg('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>')],
+  ['compare', 'Compare', svg('<rect x="3.5" y="5" width="7" height="14" rx="2"/><rect x="13.5" y="5" width="7" height="14" rx="2"/>')],
+  ['learn', 'Learn', svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>')],
+  ['more', 'More', svg('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>')]];
+const GLYPH = {
+  food: svg('<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/>'),
+  wine: svg('<path d="M7 3h10l-.5 6a4.5 4.5 0 0 1-9 0L7 3zM12 13.5V21M8.5 21h7"/>'),
+  spirits: svg('<path d="M5 5h14l-1.5 15h-11L5 5zM5.8 12h12.4"/>')
+};
+const typeName = (t) => TYPES.find((x) => x[0] === t)[1];
+const header = (eye, t) => `<header class="ak-header"><div class="ak-eyebrow">${esc(eye)}</div><h1 class="ak-title">${esc(t)}</h1></header>`;
+const card = (h, s, body) => `<section class="ak-card">${h ? `<h2 class="ak-card-h" style="margin:0">${h}</h2>` : ''}${s ? `<div class="ak-card-s">${s}</div>` : ''}${body}</section>`;
+const segs = (act, opts, on, label) => `<div class="ak-segs" role="group" aria-label="${esc(label)}">${opts.map((o) => `<button type="button" class="ak-seg${on === o[0] ? ' on' : ''}" aria-pressed="${on === o[0]}" data-act="${act}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
+const chips = (k, opts, on) => `<div class="ak-chips" role="group">${opts.map((o) => `<button type="button" class="ak-chip${on.includes(o) ? ' on' : ''}" aria-pressed="${on.includes(o)}" data-act="chip" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const inp = (k, l, v, ph, x) => `<label class="fld"><span>${esc(l)}</span><input data-f="${k}" value="${esc(v || '')}" placeholder="${esc(ph || '')}" autocomplete="off" ${x || ''}></label>`;
+const area = (k, l, v, ph) => `<label class="fld"><span>${esc(l)}</span><textarea data-f="${k}" rows="2" placeholder="${esc(ph || '')}">${esc(v || '')}</textarea></label>`;
+
+/* the card being filled in: a new one (UI.draft) or a saved one being changed (UI.edit) */
+const newCard = (type) => ({ type: type || 'food', f: { date: todayStr() }, photos: [] });
+const cardNow = () => { if (tab === 'log') return UI.edit; if (!UI.draft) UI.draft = newCard(UI.last); const c = UI.draft; if (!c.dated && !begun(c)) c.f.date = todayStr(); return c; };   /* an untouched card left open overnight moves on to today */
+const begun = (c) => !!c && (c.photos.length > 0 || Object.keys(c.f).some((k) => k !== 'date' && (Array.isArray(c.f[k]) ? c.f[k].length : c.f[k])));
+function toCard(id) { const e = D.entries[id], f = {}; Object.keys(e).forEach((k) => { if (!['type', 'photos', 'upd', 'at'].includes(k)) f[k] = JSON.parse(JSON.stringify(e[k])); }); return { id, type: e.type, f, photos: (e.photos || []).slice() }; }
+
+function photoStrip(c) {
+  return (c.photos.length ? c.photos.map((id) => `<div class="shot">${img(id, 'thumb')}<button type="button" class="link quiet" data-act="unphoto" data-v="${id}">${armed === id ? 'Tap again' : 'Remove'}</button></div>`).join('') : '') +
+    Array.from({ length: working }, () => '<div class="shot"><span class="ph">Preparing…</span></div>').join('');
+}
+function drawPhotos() { const s = $('#strip'), c = s && cardNow(); if (!c) return; s.innerHTML = photoStrip(c); $('#phmsg').textContent = PHMSG; hydrate(); }
+function smellChips(c) { const o = smellsOf(c.f.fam), on = c.f.smell || []; const all = o.concat(on.filter((w) => !o.includes(w))); return all.length ? chips('smell', all, on) : '<div class="cap" >Pick a family first.</div>'; }
+function fieldHtml(c, f, P) {
+  const v = c.f[f.k], tag = P.focus === f.k || (P.focus === 'aroma' && f.k === 'nose') ? '<span class="ak-tag now">focus now</span>' : '';
+  if (f.t === 'chips') return `<div class="lab">${f.l}</div>` + (f.from ? `<div id="smells">${smellChips(c)}</div>` : chips(f.k, f.o, v || []));
+  if (f.t === 'seg') return f.wide ? `<div class="lab">${f.l}</div>${segs('seg:' + f.k, f.o, v, f.l)}` : `<div class="lev"><div class="lab">${f.l}</div>${segs('seg:' + f.k, f.o, v, f.l)}</div>`;
+  const h = (f.t === 'area' ? area : inp)(f.k, f.l, v, f.ph); return tag ? h.replace('</span>', tag + '</span>') : h;
+}
+function formHtml(c, saveLabel) {
+  const P = plan(), S = SCHEMA[c.type]; let body = '', i = 0;
+  while (i < S.length) {
+    if (S[i].h) { body += `<div class="sub">${S[i].h}</div>`; i++; continue; }
+    if (S[i].half && S[i + 1] && S[i + 1].half) { body += `<div class="two-col">${fieldHtml(c, S[i], P)}${fieldHtml(c, S[i + 1], P)}</div>`; i += 2; continue; }
+    body += fieldHtml(c, S[i], P); i++;
+  }
+  const shut = (UI.shut || []).includes(c.type);
+  return `<section class="ak-card">
+    <div class="strip" id="strip">${photoStrip(c)}</div>
+    <div class="ak-btns two gap-top"><label class="ak-btn ghost">Take photo<input type="file" accept="image/*" capture="environment" data-act="files" aria-label="Take photo"></label><label class="ak-btn ghost">Choose photos<input type="file" accept="image/*" multiple data-act="files" aria-label="Choose photos"></label></div>
+    <div class="msg warn" id="phmsg" role="status">${esc(PHMSG)}</div>
+    ${inp('what', 'What', c.f.what, NAME_PH[c.type], 'id="f-what" enterkeyhint="done"')}
+    <div class="two-col">${inp('where', 'Where', c.f.where)}${inp('who', 'With whom', c.f.who)}</div>
+    ${inp('date', 'Date', c.f.date, '', 'type="date" id="f-date"')}
+    ${area('out', 'What stood out', c.f.out, 'A smell, a texture, what it reminded you of')}
+    <div class="lab">Again?</div>${segs('seg:again', AGAIN, c.f.again, 'Again?')}
+    ${inp('why', 'Because', c.f.why)}
+  </section>
+  <section class="ak-card"><details data-shut="${c.type}"${shut ? '' : ' open'}><summary><span><span class="ak-card-h">A closer look</span><span class="ak-card-s" style="display:block">${DETAIL[c.type]}. All optional.</span></span></summary>${body}</details></section>
+  <div><div class="msg warn" id="formmsg" role="status" style="margin:0 0 12px">${esc(MSG)}</div><button type="button" class="ak-btn wide" data-act="save">${saveLabel}</button></div>`;
+}
+function viewAdd() {
+  const c = cardNow(), P = plan(), n = Object.keys(D.entries).length;
+  return '<div class="stack">' + header(nice(todayStr()) + ' · ' + (n ? plural(n, 'entry', 'entries') : 'no entries yet'), 'Tasting Log') +
+    `<button type="button" class="ak-line" data-tab="learn"><span class="ak-line-h">Notice one thing: ${esc(P.t)}</span>${esc(P.how[0])}</button>` +
+    segs('type', TYPES, c.type, 'Kind of entry') + formHtml(c, 'Save') +
+    (begun(c) ? `<div class="links" style="justify-content:center"><button type="button" class="link quiet" data-act="clear">${armed === 'clear' ? 'Tap again to clear this card' : 'Clear this card'}</button></div>` : '') +
+    `<div class="cap" style="text-align:center">Your card is kept as you type. A photo taken here is a small copy in this app only: for a full-size one, use the Camera app, then Choose photos.</div>` +
+    `<div class="build">Tasting Log · build ${BUILD}</div></div>`;
+}
+const placeLine = (e) => [nice(e.date), e.where].filter(Boolean).join(' · ');
+const againTag = (e) => (e.again ? `<span class="ak-tag ${e.again === 'yes' ? 'good' : 'plain'}">Again: ${e.again}</span>` : '');
+const pic = (e) => (e.photos && e.photos.length ? img(e.photos.find((p) => META.has(p)) || e.photos[0], 'thumb', '', 'Photo of ' + e.what) : `<span class="ph glyph">${GLYPH[e.type]}</span>`);
+const logRow = (e) => `<button type="button" class="row-btn" data-act="open" data-v="${e.id}">${pic(e)}<div><div class="ak-row-l">${esc(e.what)}${againTag(e)}</div><div class="ak-row-s">${esc(placeLine(e))}</div>${e.out ? `<div class="ak-row-s one">${esc(e.out)}</div>` : ''}</div></button>`;
+function logList() {
+  const all = search(UI.q || '', UI.ft || ''), any = Object.keys(D.entries).length;
+  if (!any) return '<div class="small">Nothing here yet. Your first entry will show up once you save it on the Add tab.</div>';
+  if (!all.length) return '<div class="small">Nothing matches. Try one word, such as a dish, a place or “crisp”.</div>';
+  return (UI.q || UI.ft ? `<div class="cap" style="margin-bottom:4px">${plural(all.length, 'entry', 'entries')} found</div>` : '') + all.slice(0, shownMany).map(logRow).join('') + (all.length > shownMany ? '<button type="button" class="link" data-act="morerows">Show more</button>' : '');
+}
+function viewLog() {
+  if (UI.edit) return '<div class="stack">' + header(typeName(UI.edit.type), 'Edit entry') + formHtml(UI.edit, 'Save changes') + `<div class="links" style="justify-content:center"><button type="button" class="link quiet" data-act="canceledit">${armed === 'canceledit' ? 'Tap again to drop your changes' : 'Cancel'}</button></div></div>`;
+  if (view && D.entries[view]) return viewEntry(view);
+  view = null; const w = waiting(), n = Object.keys(D.entries).length;
+  return '<div class="stack">' + header((n ? plural(n, 'entry', 'entries') : 'Newest first') + (w.up.length ? ' · ' + plural(w.up.length, 'photo') + ' waiting to back up' : ''), 'Log') +
+    `<label class="fld" style="margin:0"><span>Search</span><input type="search" id="q" value="${esc(UI.q || '')}" placeholder="Dish, grape, place, person, word" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>` +
+    segs('ft', [['', 'All']].concat(TYPES), UI.ft || '', 'Show') + `<section class="ak-card" id="list">${logList()}</section></div>`;
+}
+const kv = (l, v) => (v ? `<div class="kv"><b>${esc(l)}</b>${esc(v)}</div>` : '');
+function entryBody(e) {
+  return kv('What stood out', e.out) + (e.again || e.why ? kv('Again?', [e.again ? segName({ o: AGAIN }, e.again) : '', e.why].filter(Boolean).join(': ')) : '') + fields(e.type).map((f) => kv(f.s || f.l, shown(f, e[f.k]))).join('');
+}
+function viewEntry(id) {
+  const e = D.entries[id], cs = pairs().filter((c) => c.a === id || c.b === id), kin = entries().filter((x) => x.type === e.type).length > 1;
+  return '<div class="stack">' + `<div><button type="button" class="link" data-act="back">Back to the log</button>${header(typeName(e.type) + ' · ' + nice(e.date), e.what)}</div>` +
+    (e.photos ? `<div class="big">${e.photos.map((p) => img(p, 'full', '', 'Photo of ' + e.what)).join('')}</div>` : '') +
+    card('', '', kv('Where', e.where) + kv('With', e.who) + entryBody(e) || '<div class="small">No notes on this one yet.</div>') +
+    (cs.length ? card('Compared', '', '<div class="rows">' + cs.map((c) => { const o = D.entries[c.a === id ? c.b : c.a]; return kv('With ' + o.what, c.text); }).join('') + '</div>') : '') +
+    `<div class="ak-btns two"><button type="button" class="ak-btn" data-act="edit" data-v="${id}">Edit</button>${kin ? `<button type="button" class="ak-btn ghost" data-act="cmpwith" data-v="${id}">Compare</button>` : ''}</div>` +
+    (armed === id ? `<section class="ak-card"><div class="ak-card-h">Delete this entry?</div><div class="ak-card-s">It goes from this phone${e.photos ? ' with its photos' : ''}${cs.length ? ' and its comparisons' : ''}, and it won’t come back from a backup.${e.photos && ghOn() ? ' Photo files already sent stay in your private repo.' : ''}</div><div class="ak-btns two gap-top"><button type="button" class="ak-btn danger" data-act="delete" data-v="${id}">Delete</button><button type="button" class="ak-btn ghost" data-act="keep">Keep it</button></div></section>`
+      : `<div class="links" style="justify-content:center"><button type="button" class="link quiet" data-act="askdelete" data-v="${id}">Delete entry</button></div>`) + '</div>';
+}
+
+/* compare */
+function cmpPick() {   /* the two chosen entries, or the newest two of that kind */
+  const c = UI.cmp || {}, count = (t) => entries().filter((e) => e.type === t).length;
+  const type = SCHEMA[c.type] ? c.type : (TYPES.find((t) => count(t[0]) > 1) || TYPES[0])[0], l = entries().filter((e) => e.type === type);
+  const has = (id) => l.some((e) => e.id === id), b = has(c.b) ? c.b : null, a = has(c.a) && c.a !== b ? c.a : (l.find((e) => e.id !== b) || {}).id;
+  return { type, l, a, b: b || (l.find((e) => e.id !== a) || {}).id };
+}
+function cmpRow(r) {
+  const cell = (side) => {
+    if (r.kind !== 'words' || !r.diff) return esc(r[side]) || '<span class="cap">–</span>';
+    const only = side === 'a' ? r.onlyA : r.onlyB; return r.both.concat(only).map((w) => (only.includes(w) ? `<mark>${esc(w)}</mark>` : esc(w))).join(', ');
+  };
+  return `<div class="cmp${r.diff && r.kind === 'fixed' ? ' diff' : ''}"><b>${esc(r.l)}</b><div><span>${cell('a')}</span><span>${cell('b')}</span></div></div>`;
+}
+function viewCompare() {
+  const c = cmpPick(), old = pairs(), top = '<div class="stack">' + header('Two of the same kind, side by side', 'Compare') + segs('ctype', TYPES, c.type, 'Kind of entry');
+  const earlier = old.length ? card('Earlier comparisons', '', '<div style="margin-top:4px">' + old.slice(0, 20).map((x) => `<button type="button" class="row-btn" data-act="cmpopen" data-v="${x.id}"><div><div class="ak-row-l">${esc(D.entries[x.a].what)} / ${esc(D.entries[x.b].what)}</div><div class="ak-row-s">${esc(x.text)}</div></div></button>`).join('') + '</div>') : '';
+  if (!c.b) return top + card('', '', `<div class="small">You need two ${c.type === 'wine' ? 'wines' : c.type === 'food' ? 'dishes' : 'spirits'} in the log to compare them.</div>`) + earlier + '</div>';
+  const a = D.entries[c.a], b = D.entries[c.b], r = compare(a, b), saved = D.pairs[pairId(c.a, c.b)], draft = UI.cmp && UI.cmp.text !== undefined && UI.cmp.for === pairId(c.a, c.b) ? UI.cmp.text : saved ? saved.text : '';
+  const sel = (side, l) => `<label class="fld" style="margin:0"><span>${l}</span><select data-act="cmp${side}">${c.l.map((e) => `<option value="${e.id}"${e.id === c[side] ? ' selected' : ''}${e.id === c[side === 'a' ? 'b' : 'a'] ? ' disabled' : ''}>${esc(e.what)} · ${nice(e.date)}</option>`).join('')}</select></label>`;
+  return top + `<section class="ak-card"><div class="two-col">${sel('a', 'First')}${sel('b', 'Second')}</div>
+    <div class="cmp-ph">${[a, b].map((e) => `<div>${pic(e)}<div class="cap"><b style="color:var(--ink)">${esc(e.what)}</b><br>${esc(placeLine(e))}</div></div>`).join('')}</div>
+    ${r.differ.length + r.same.length ? `<div class="msg">${r.differ.length ? 'Different: ' + esc(r.differ.join(', ')) + '.' : 'No differences in the fixed answers.'}${r.same.length ? ' Same: ' + esc(r.same.join(', ')) + '.' : ''}</div>` : ''}
+    <div class="rows">${r.rows.map(cmpRow).join('') || '<div class="small">Neither has notes yet.</div>'}</div></section>` +
+    card('What is the difference to me?', 'One line, your own words', `<label class="fld" style="margin-top:8px"><textarea id="cmptext" rows="2" aria-label="The difference to me">${esc(draft)}</textarea></label><div class="msg warn" id="cmpmsg" role="status">${esc(MSG)}</div><div class="gap-top"><button type="button" class="ak-btn" data-act="cmpsave">Save</button></div>`) + earlier + '</div>';
+}
+
+/* learn */
+const WAIT_DAYS = 7;
+function memPick() {   /* an entry at least a week old with a photo here: the one not shown for longest, then the oldest */
+  const seen = UI.seen || {}, old = addDays(todayStr(), -WAIT_DAYS), l = entries().filter((e) => e.date <= old && (e.photos || []).some((p) => META.has(p)));
+  if (UI.mem && l.some((e) => e.id === UI.mem)) return UI.mem;
+  l.sort((a, b) => { const x = seen[a.id] || '', y = seen[b.id] || ''; return x !== y ? (x < y ? -1 : 1) : a.date < b.date ? -1 : 1; });
+  return l.length ? l[0].id : null;
+}
+function viewLearn() {
+  const P = plan(), m = memPick(), e = m && D.entries[m], tags = { done: ['good', 'Done'], now: ['now', 'Now'], next: ['plain', 'Next'] };
+  return '<div class="stack">' + header('One thing at a time', 'Learn') +
+    card('Focus now: ' + esc(P.t), '', `<ul class="how">${P.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` + (P.note ? `<div class="msg pre"><b>From Claude${P.date ? ', ' + nice(P.date) : ''}</b>\n${esc(P.note)}</div>` : '')) +
+    card('Memory test', 'Look at the photo first. What was it, where, and what stood out?', e
+      ? `<div class="big gap-top">${img((e.photos || []).find((p) => META.has(p)), 'full', '', 'Photo from an earlier entry')}</div>` +
+        (UI.memOpen ? `<div class="gap-top"><div class="ak-card-h">${esc(e.what)}</div><div class="ak-card-s">${esc(placeLine(e))}${e.who ? ' · with ' + esc(e.who) : ''}</div><div class="rows">${entryBody(e)}</div></div><div class="gap-top"><button type="button" class="ak-btn ghost" data-act="memnext">Another one</button></div>` : '<div class="gap-top"><button type="button" class="ak-btn" data-act="memshow">Show the entry</button></div>')
+      : '<div class="small gap-top">An entry with a photo turns up here once it is a week old.</div>') +
+    card('Wine pairs', 'Two glasses side by side, tasted on the same day', '<div class="rows">' + PAIRS.map((p) => `<div class="ak-row"><details${P.pair === p.k ? ' open' : ''}><summary><span><span class="ak-row-l">${p.t}</span>${P.pair === p.k ? '<span class="ak-tag now">next</span>' : ''}<span class="ak-row-s" style="display:block">${p.a} / ${p.b}</span></span></summary><ul class="how">${p.how.map((x) => `<li>${x}</li>`).join('')}</ul></details></div>`).join('') + '</div>') +
+    card('The order', '', '<div style="margin-top:4px">' + focusList(P).map((f) => `<div class="ak-row">${esc(f.t)}${f.st ? `<span class="ak-tag ${tags[f.st][0]}">${tags[f.st][1]}</span>` : ''}</div>`).join('') + '</div>') + '</div>';
+}
+
+/* more */
+const mb = (n) => (n < 1e5 ? Math.max(n ? 1 : 0, Math.round(n / 1e3)) + ' KB' : (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + ' MB');
+function sizes() { const u = [...usedPhotos()].filter((id) => META.has(id)); return { n: u.length, bytes: u.reduce((s, id) => s + META.get(id).size, 0) }; }
+function planLine() {
+  if (planBad) return 'The newest plan could not be read, so the last good one is in use. Tell Claude.';
+  const P = plan(); return P === DEFAULT_PLAN ? 'Using the built-in focus. Claude’s weekly plan shows up once backup is on.' : 'Weekly plan from ' + (P.date ? nice(P.date) : 'Claude') + '.';
+}
+function viewMore() {
+  const g = ghCfg(), th = readKey(THEME) || 'auto', z = sizes();
+  const box = (id, l, v, ph, x) => `<label class="fld"><span>${l}</span><input id="${id}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="${esc(ph)}" value="${esc(v || '')}" ${x || ''}></label>`;
+  return '<div class="stack">' + header('Settings and backup', 'More') +
+    card('GitHub backup', 'Backs up entries and photos by itself to your private repo, and brings in the weekly plan',
+      `<div class="gh-st gap-top${ghBad ? ' bad' : ''}" id="ghStat" role="status">${esc(ghMsg || ghIdle())}</div><div class="gh-st" id="phStat" role="status">${esc(phLine())}</div>` +
+      box('gh-owner', 'GitHub account', g.owner, '') + box('gh-repo', 'Private repo', g.repo, 'tasting-log-data') +
+      box('gh-token', 'Token' + (g.token ? ' (saved, leave blank to keep)' : ''), '', g.token ? '••••••••' : 'github_pat_…', 'type="password"') +
+      `<div class="ak-btns gap-top"><button type="button" class="ak-btn" data-act="ghsave">Save and back up</button><button type="button" class="ak-btn ghost" data-act="ghrestore">Restore from GitHub</button>${g.token ? '<button type="button" class="ak-btn ghost" data-act="ghforget">Forget token</button>' : ''}</div>` +
+      `<div class="cap gap-top">Use a private repo only. The token stays on this phone and is never in a backup.</div><div class="cap" id="planLine">${esc(planLine())}</div>`) +
+    card('Backup file', 'A second copy you keep yourself. Restoring keeps what is here and adds what is missing.',
+      (setAside ? '<div class="msg warn">Some saved data could not be read and was set aside. Restore from a backup, then tell Claude.</div>' : '') +
+      `<div class="ak-btns gap-top"><button type="button" class="ak-btn ghost" data-act="savefile">Save backup file</button><label class="ak-btn ghost">Restore from file<input type="file" accept="application/json,.json" data-act="restorefile" aria-label="Restore from file"></label></div>` +
+      `<div class="cap gap-top"><b>Save backup file</b> keeps your words only, not the photos.</div>` +
+      (z.n ? `<div class="gap-top"><button type="button" class="ak-btn ghost" data-act="savephotos">Save with photos (about ${mb(z.bytes * 1.36)})</button></div>` : '') +
+      `<div class="msg" id="restMsg" role="status">${esc(REST)}</div>` +
+      `<div class="cap gap-top">On this phone: ${plural(Object.keys(D.entries).length, 'entry', 'entries')}, ${plural(z.n, 'photo')}${z.n ? ' (' + mb(z.bytes) + ')' : ''}.</div>`) +
+    card('Theme', '', `<div class="gap-top">${segs('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], th, 'Theme')}</div>`) +
+    `<div class="build">Tasting Log · build ${BUILD}</div></div>`;
+}
+function render() {
+  const a = document.activeElement, d = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.v] : null;
+  $('#main').innerHTML = { add: viewAdd, log: viewLog, compare: viewCompare, learn: viewLearn, more: viewMore }[tab]();
+  $('#tabbar .in').innerHTML = TABS.map((t) => `<button type="button" class="ak-tab${tab === t[0] ? ' on' : ''}" ${tab === t[0] ? 'aria-current="page"' : ''} data-tab="${t[0]}">${t[2]}${t[1]}</button>`).join('');
+  if (d) { const el = [...document.querySelectorAll('[data-act]')].find((x) => x.dataset.act === d[0] && x.dataset.v === d[1]); if (el) el.focus({ preventScroll: true }); }   /* keyboard users keep their place */
+  hydrate();
+}
+/* background changes (a merge, a new plan, a fetched photo) wait while something is being typed */
+function softRender() { const a = document.activeElement; if ((a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) || (tab === 'more' && ($('#gh-token') || {}).value)) return; render(); }
+function go(t, v) { tab = t; view = v || null; armed = null; MSG = ''; PHMSG = ''; REST = ''; freeFull(); render(); W.scrollTo(0, 0); }
+
+/* ---------- actions ---------- */
+function setTheme(v) {
+  try { if (v === 'auto') { localStorage.removeItem(THEME); document.documentElement.removeAttribute('data-theme'); } else { localStorage.setItem(THEME, v); document.documentElement.setAttribute('data-theme', v); } } catch (e) {}
+}
+/* card → entry. Returns {ok, id} or {err, at}. The card is only let go once the entry is safely written. */
+function commit(c) {
+  if (!str(c.f.what).trim()) return { err: 'Write what it was first.', at: 'f-what' };
+  if (!isDay(c.f.date)) return { err: 'Pick a date first.', at: 'f-date' };
+  const old = c.id && D.entries[c.id], id = c.id || newId('e');
+  const e = cleanEntry(Object.assign({}, c.f, { type: c.type, photos: c.photos, at: old ? old.at : now().toISOString(), upd: '' }));
+  if (!put('entries', id, e)) return { err: 'This phone is out of room, so it was not saved. Your card is still here.' };
+  const gone = old ? (old.photos || []).filter((p) => !c.photos.includes(p)) : [];
+  return { ok: true, id, gone };
+}
+async function saveCard() {
+  const c = cardNow(), editing = tab === 'log'; if (!c) return;
+  if (working) { MSG = 'Still preparing the photos. It will save in a moment.'; $('#formmsg').textContent = MSG; await addQ; if (cardNow() !== c) return; }
+  const r = commit(c);
+  if (r.err) { MSG = r.err; $('#formmsg').textContent = MSG; const el = r.at && document.getElementById(r.at); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); toast(r.err.replace(/\.$/, '')); } return; }
+  UI[editing ? 'edit' : 'draft'] = null; if (!editing) UI.last = c.type; UI.q = ''; UI.ft = ''; saveUI();
+  go('log', editing ? r.id : null); toast(editing ? 'Changes saved' : 'Saved');
+  for (const p of c.photos) { try { await setMeta(p, { draft: false }); } catch (e) {} }
+  await dropPhotos(r.gone);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+async function letGo(c) { await dropPhotos((c.photos || []).filter((p) => META.has(p) && META.get(p).draft && !usedPhotos().has(p))); }
+function arm(id, el, label) { if (armed === id) { armed = null; return true; } armed = id; el.textContent = label; return false; }
+const setCmp = (ch) => { UI.cmp = Object.assign({}, UI.cmp, ch); saveUI(); };
+
+function wire() {
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tab],[data-act]'); if (!t || /^(INPUT|SELECT)$/.test(t.tagName)) return;
+    const a = t.dataset.act, v = t.dataset.v;
+    if (t.dataset.tab) { if (tab === 'learn') { UI.memOpen = false; } return go(t.dataset.tab); }
+    if (a.startsWith('seg:')) {   /* change the buttons in place, so the page and the keyboard stay put */
+      const c = cardNow(), k = a.slice(4); c.f[k] = c.f[k] === v ? '' : v; kept();
+      [...t.parentNode.children].forEach((b) => { const on = b.dataset.v === c.f[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); return;
+    }
+    if (a === 'chip') {
+      const c = cardNow(), k = t.dataset.k, l = c.f[k] || [], on = !l.includes(v); c.f[k] = on ? l.concat(v) : l.filter((x) => x !== v); kept();
+      t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); if (k === 'fam') $('#smells').innerHTML = smellChips(c); return;
+    }
+    if (a === 'type') { cardNow().type = v; saveUI(); return render(); }
+    if (a === 'save') return saveCard();
+    if (a === 'clear') { if (!arm('clear', t, 'Tap again to clear this card')) return; const c = UI.draft; UI.draft = null; saveUI(); letGo(c); go('add'); return toast('Cleared'); }
+    if (a === 'unphoto') { if (!arm(v, t, 'Tap again')) return; const c = cardNow(); c.photos = c.photos.filter((p) => p !== v); saveUI(); letGo({ photos: [v] }); return drawPhotos(); }
+    if (a === 'ft') { UI.ft = v; shownMany = 40; saveUI(); return render(); }
+    if (a === 'morerows') { shownMany += 40; $('#list').innerHTML = logList(); return hydrate(); }
+    if (a === 'open') return go('log', v);
+    if (a === 'back') return go('log');
+    if (a === 'edit') { UI.edit = toCard(v); saveUI(); return go('log', v); }
+    if (a === 'canceledit') { if (!arm('canceledit', t, 'Tap again to drop your changes')) return; const c = UI.edit; UI.edit = null; saveUI(); letGo(c); return go('log', c.id); }
+    if (a === 'askdelete') { armed = v; render(); const b = $('[data-act=delete]'); if (b) b.scrollIntoView({ block: 'center' }); return; }
+    if (a === 'keep') { armed = null; return render(); }
+    if (a === 'delete') { const ph = removeEntry(v); go('log'); toast('Deleted'); return dropPhotos(ph); }
+    if (a === 'cmpwith') { const y = D.entries[v].type; UI.cmp = { type: y, a: v }; saveUI(); return go('compare'); }
+    if (a === 'ctype') { UI.cmp = { type: v }; saveUI(); MSG = ''; return render(); }
+    if (a === 'cmpopen') { const c = D.pairs[v]; UI.cmp = { type: D.entries[c.a].type, a: c.a, b: c.b }; saveUI(); return go('compare'); }
+    if (a === 'cmpsave') {
+      const c = cmpPick(), text = $('#cmptext').value.trim(), id = pairId(c.a, c.b);
+      if (!text) { if (D.pairs[id]) { drop(id); save(); toast('Removed'); } else { $('#cmpmsg').textContent = 'Write one line first.'; return; } }
+      else if (!put('pairs', id, { a: c.a, b: c.b, text, date: todayStr() })) { $('#cmpmsg').textContent = 'This phone is out of room, so it was not saved.'; return; } else toast('Saved');
+      UI.cmp = { type: c.type, a: c.a, b: c.b }; saveUI(); MSG = ''; return render();
+    }
+    if (a === 'memshow') { UI.mem = memPick(); UI.memOpen = true; UI.seen = Object.assign({}, UI.seen, { [UI.mem]: now().toISOString() }); saveUI(); return render(); }
+    if (a === 'memnext') { UI.mem = null; UI.memOpen = false; UI.mem = memPick(); saveUI(); freeFull(); return render(); }
+    if (a === 'theme') { setTheme(v); return render(); }
+    if (a === 'savefile') return saveFile(false);
+    if (a === 'savephotos') return saveFile(true);
+    if (a === 'ghsave') return ghSave();
+    if (a === 'ghrestore') return ghRestore();
+    if (a === 'ghforget') { const g = ghCfg(); delete g.token; writeKey(GHK, JSON.stringify(g)); ghMsg = ''; ghBad = false; render(); toast('Token forgotten'); }
+  });
+  document.addEventListener('input', (e) => {   /* half-written text survives leaving the app */
+    const el = e.target, k = el.dataset && el.dataset.f;
+    if (k) { const c = cardNow(); c.f[k] = el.value; if (k === 'date') c.dated = true; kept(); }
+    else if (el.id === 'q') { UI.q = el.value; shownMany = 40; saveUI(); $('#list').innerHTML = logList(); hydrate(); }
+    else if (el.id === 'cmptext') { const c = cmpPick(); setCmp({ type: c.type, a: c.a, b: c.b, text: el.value, for: pairId(c.a, c.b) }); }
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target, a = el.dataset.act;
+    if (a === 'cmpa' || a === 'cmpb') { const c = cmpPick(); c[a.slice(3)] = el.value; UI.cmp = { type: c.type, a: c.a, b: c.b }; saveUI(); return render(); }
+    if (!el.files || !el.files.length) return;
+    if (a === 'files') { addFiles(cardNow(), el.files); el.value = ''; }
+    if (a === 'restorefile') { const f = el.files[0]; REST = 'Reading the file…'; $('#restMsg').textContent = REST; f.text().then(restoreText).then((m) => { REST = m; }, (er) => { REST = str(er.message).replace(/\.$/, '') + '.'; }).then(() => { el.value = ''; if (tab === 'more') render(); ghSoon(); }); }
+  });
+  document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.shut; if (!k) return; const s = new Set(UI.shut || []); if (e.target.open) s.delete(k); else s.add(k); UI.shut = [...s]; saveUI(); }, true);
+}
+function kept() { if (!saveUI()) { MSG = 'This phone is out of room, so the card is not being kept as you type. Save it now or free some space.'; const m = $('#formmsg'); if (m) m.textContent = MSG; } }
+
+W.TL = { get D() { return D; }, set D(v) { D = v; }, get UI() { return UI; }, META, blank, load, save, cleanEntry, mergeInto, mergeIn, put, removeEntry, commit, toCard, newCard, entries, pairs, pairId, search, compare, canon, SCHEMA, FOCUS, PAIRS,
+  cleanPlan, plan, focusList, DEFAULT_PLAN, memPick, backupObj, fileParts, restoreText, isAppRepo, repoName, ghPush, photoSync, planFetch, waiting, phLine, stripJpeg, isJpeg, fit, shrink, addPhoto, dropPhotos, loadPhotos, sweep, usedPhotos,
+  idb, setStore: (s) => { store = s; }, setKeep: (f) => { keepFull = f; }, setGap: (n) => { GAP = n; }, ghMsg: () => ghMsg, setNow: (d) => { NOW = d; }, forget: () => notThere.clear(), go, render, BUILD,
+  views: { add: viewAdd, log: viewLog, compare: viewCompare, learn: viewLearn, more: viewMore }, at: (t, v) => { tab = t; view = v || null; } };
+if (!W.__TEST__) {
+  load(); wire(); if (UI.edit) tab = 'log'; render();
+  loadPhotos().then(() => { softRender(); drawPhotos(); if (ghOn()) setTimeout(() => ghPush(false), 2500); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.storage && navigator.storage.persist && Object.keys(D.entries).length) navigator.storage.persist().catch(() => {});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(ghT); ghPush(false); } else { softRender(); planFetch(false); ghSoon(); }
+  });
+  W.addEventListener('online', () => { ghSoon(); planFetch(false); });
+  planFetch(true);
+}
+</script>
+</body>
+</html>
