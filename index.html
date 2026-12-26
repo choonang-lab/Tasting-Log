@@ -230,7 +230,7 @@ body{min-height:100vh}
 .fld > span,.lab{display:block;font-size:13px;font-weight:600;color:var(--ink-2)}
 .fld input,.fld textarea,.fld select{display:block;width:100%;min-width:0;min-height:var(--tap-min);padding:10px;margin-top:4px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--surface-2)}
 .fld ::placeholder{color:var(--muted);opacity:1}
-.fld textarea{resize:vertical;line-height:1.4}
+.fld textarea{resize:none;overflow:hidden;line-height:1.4}   /* grow() keeps each one as tall as its words */
 .fld input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;text-align:left}
 .fld input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0}
 .fld input[type=search]{-webkit-appearance:none;appearance:none}
@@ -311,7 +311,7 @@ ul.how li{margin-top:6px}
 /* Tasting Log. One short card per dish or drink, with small photo copies. PUBLIC CODE: generic text only,
    never a name, a place or a real entry. Those live on the phone and in the private data repo
    (tastings.json, photos/, and plan.json, which this app only reads). See CLAUDE.md. */
-const BUILD = 'v1';
+const BUILD = 'v2';
 const W = window;
 const APP = 'tasting-log', KEY = 'tl_data', UIK = 'tl_ui', PLANK = 'tl_plan', PLANAT = 'tl_plan_at', THEME = 'tl_theme';
 const GHK = 'tl_gh', GHH = 'tl_gh_hash', GHAT = 'tl_gh_at';
@@ -940,7 +940,9 @@ const header = (eye, t) => `<header class="ak-header"><div class="ak-eyebrow">${
 const card = (h, s, body) => `<section class="ak-card">${h ? `<h2 class="ak-card-h" style="margin:0">${h}</h2>` : ''}${s ? `<div class="ak-card-s">${s}</div>` : ''}${body}</section>`;
 const segs = (act, opts, on, label) => `<div class="ak-segs" role="group" aria-label="${esc(label)}">${opts.map((o) => `<button type="button" class="ak-seg${on === o[0] ? ' on' : ''}" aria-pressed="${on === o[0]}" data-act="${act}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
 const chips = (k, opts, on) => `<div class="ak-chips" role="group">${opts.map((o) => `<button type="button" class="ak-chip${on.includes(o) ? ' on' : ''}" aria-pressed="${on.includes(o)}" data-act="chip" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-const inp = (k, l, v, ph, x) => `<label class="fld"><span>${esc(l)}</span><input data-f="${k}" value="${esc(v || '')}" placeholder="${esc(ph || '')}" autocomplete="off" ${x || ''}></label>`;
+const dateBox = (k, l, v, x) => `<label class="fld"><span>${esc(l)}</span><input type="date" data-f="${k}" value="${esc(v || '')}" autocomplete="off" ${x || ''}></label>`;
+/* a short answer: starts at one line and grows with its words; Return closes the keyboard */
+const inp = (k, l, v, ph, x) => `<label class="fld"><span>${esc(l)}</span><textarea data-f="${k}" data-one rows="1" placeholder="${esc(ph || '')}" autocomplete="off" enterkeyhint="done" ${x || ''}>${esc(v || '')}</textarea></label>`;
 const area = (k, l, v, ph) => `<label class="fld"><span>${esc(l)}</span><textarea data-f="${k}" rows="2" placeholder="${esc(ph || '')}">${esc(v || '')}</textarea></label>`;
 
 /* the card being filled in: a new one (UI.draft) or a saved one being changed (UI.edit) */
@@ -973,9 +975,9 @@ function formHtml(c, saveLabel) {
     <div class="strip" id="strip">${photoStrip(c)}</div>
     <div class="ak-btns two gap-top"><label class="ak-btn ghost">Take photo<input type="file" accept="image/*" capture="environment" data-act="files" aria-label="Take photo"></label><label class="ak-btn ghost">Choose photos<input type="file" accept="image/*" multiple data-act="files" aria-label="Choose photos"></label></div>
     <div class="msg warn" id="phmsg" role="status">${esc(PHMSG)}</div>
-    ${inp('what', 'What', c.f.what, NAME_PH[c.type], 'id="f-what" enterkeyhint="done"')}
+    ${inp('what', 'What', c.f.what, NAME_PH[c.type], 'id="f-what"')}
     <div class="two-col">${inp('where', 'Where', c.f.where)}${inp('who', 'With whom', c.f.who)}</div>
-    ${inp('date', 'Date', c.f.date, '', 'type="date" id="f-date"')}
+    ${dateBox('date', 'Date', c.f.date, 'id="f-date"')}
     ${area('out', 'What stood out', c.f.out, 'A smell, a texture, what it reminded you of')}
     <div class="lab">Again?</div>${segs('seg:again', AGAIN, c.f.again, 'Again?')}
     ${inp('why', 'Because', c.f.why)}
@@ -1099,11 +1101,20 @@ function viewMore() {
     card('Theme', '', `<div class="gap-top">${segs('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], th, 'Theme')}</div>`) +
     `<div class="build">Tasting Log · build ${BUILD}</div></div>`;
 }
+/* every writing box is as tall as its words. A box out of sight has no height yet: it is done when it is shown. */
+function grow(list) {
+  const y = W.scrollY, a = [...(list || document.querySelectorAll('#main textarea'))].filter((e) => e.offsetParent);
+  a.forEach((e) => { e.style.height = 'auto'; });
+  const h = a.map((e) => e.scrollHeight + e.offsetHeight - e.clientHeight);
+  a.forEach((e, i) => { e.style.height = h[i] + 'px'; });
+  if (W.scrollY !== y) W.scrollTo(0, y);
+}
 function render() {
   const a = document.activeElement, d = a && a.dataset && a.dataset.act ? [a.dataset.act, a.dataset.v] : null;
   $('#main').innerHTML = { add: viewAdd, log: viewLog, compare: viewCompare, learn: viewLearn, more: viewMore }[tab]();
   $('#tabbar .in').innerHTML = TABS.map((t) => `<button type="button" class="ak-tab${tab === t[0] ? ' on' : ''}" ${tab === t[0] ? 'aria-current="page"' : ''} data-tab="${t[0]}">${t[2]}${t[1]}</button>`).join('');
   if (d) { const el = [...document.querySelectorAll('[data-act]')].find((x) => x.dataset.act === d[0] && x.dataset.v === d[1]); if (el) el.focus({ preventScroll: true }); }   /* keyboard users keep their place */
+  grow();
   hydrate();
 }
 /* background changes (a merge, a new plan, a fetched photo) wait while something is being typed */
@@ -1185,10 +1196,13 @@ function wire() {
   });
   document.addEventListener('input', (e) => {   /* half-written text survives leaving the app */
     const el = e.target, k = el.dataset && el.dataset.f;
+    if (el.dataset && 'one' in el.dataset && /[\r\n]/.test(el.value)) el.value = el.value.replace(/\s*[\r\n]+\s*/g, ' ');   /* pasted lines */
+    if (el.tagName === 'TEXTAREA') grow([el]);
     if (k) { const c = cardNow(); c.f[k] = el.value; if (k === 'date') c.dated = true; kept(); }
     else if (el.id === 'q') { UI.q = el.value; shownMany = 40; saveUI(); $('#list').innerHTML = logList(); hydrate(); }
     else if (el.id === 'cmptext') { const c = cmpPick(); setCmp({ type: c.type, a: c.a, b: c.b, text: el.value, for: pairId(c.a, c.b) }); }
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && 'one' in e.target.dataset) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener('change', (e) => {
     const el = e.target, a = el.dataset.act;
     if (a === 'cmpa' || a === 'cmpb') { const c = cmpPick(); c[a.slice(3)] = el.value; UI.cmp = { type: c.type, a: c.a, b: c.b }; saveUI(); return render(); }
@@ -1196,7 +1210,8 @@ function wire() {
     if (a === 'files') { addFiles(cardNow(), el.files); el.value = ''; }
     if (a === 'restorefile') { const f = el.files[0]; REST = 'Reading the file…'; $('#restMsg').textContent = REST; f.text().then(restoreText).then((m) => { REST = m; }, (er) => { REST = str(er.message).replace(/\.$/, '') + '.'; }).then(() => { el.value = ''; if (tab === 'more') render(); ghSoon(); }); }
   });
-  document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.shut; if (!k) return; const s = new Set(UI.shut || []); if (e.target.open) s.delete(k); else s.add(k); UI.shut = [...s]; saveUI(); }, true);
+  document.addEventListener('toggle', (e) => { if (e.target.open) grow(); const k = e.target.dataset && e.target.dataset.shut; if (!k) return; const s = new Set(UI.shut || []); if (e.target.open) s.delete(k); else s.add(k); UI.shut = [...s]; saveUI(); }, true);
+  let wide = W.innerWidth; W.addEventListener('resize', () => { if (W.innerWidth !== wide) { wide = W.innerWidth; grow(); } });   /* turned sideways; the keyboard alone changes only the height */
 }
 function kept() { if (!saveUI()) { MSG = 'This phone is out of room, so the card is not being kept as you type. Save it now or free some space.'; const m = $('#formmsg'); if (m) m.textContent = MSG; } }
 

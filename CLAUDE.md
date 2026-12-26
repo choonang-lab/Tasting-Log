@@ -9,11 +9,11 @@ is the only record: never suggest keeping both. Each week Claude reads the new e
 ## Files
 - `index.html`: the app. Tabs: Add · Log · Compare · Learn · More. One bare inline `<script>`; other script tags carry an id.
 - `sw.js` (network first; icons and title font cache first; clears only `tl-` caches), `manifest.json`, icons.
-- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, four parts.
+- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, five parts.
 
 ## Rules on every change
 1. Bump two markers together: `BUILD` in index.html and `CACHE` in sw.js. The checks compare them.
-2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `screens`, `offline` (they can run side by
+2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `boxes`, `screens`, `offline` (they can run side by
    side). All must print ALL GREEN. `screens <folder>` also saves pictures of every screen in both themes.
 3. **Public code: made-up data only.** No names, real places, real entries or photos, also not in tests, comments
    or commit messages. Import files are git-ignored; keep them outside this folder anyway.
@@ -77,3 +77,8 @@ The token is only in `tl_gh` on the phone: never in a backup, a file or an addre
 - Checked in Safari on a simulated iPhone (iOS 27.3): HEIC from the library, sizes, stripped data, draft surviving a reload.
 - The tab bar hides while typing: Safari otherwise parks it on top of the keyboard.
 - A photo taken with Take photo is not added to the Photos app.
+
+## Writing boxes (v2, 26 Dec 2026)
+Every free-text field is a textarea that `grow()` keeps as tall as its words: on drawing, typing, opening A closer look
+and turning the phone. Never use a one-line `<input>` for words. `data-one` marks short answers: Return closes the
+keyboard, pasted line breaks become spaces. Checked by `node test-browser.js boxes`.
