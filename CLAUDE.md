@@ -9,11 +9,11 @@ is the only record: never suggest keeping both. Each week Claude reads the new e
 ## Files
 - `index.html`: the app. Tabs: Add · Log · Compare · Learn · More. One bare inline `<script>`; other script tags carry an id.
 - `sw.js` (network first; icons and title font cache first; clears only `tl-` caches), `manifest.json`, icons.
-- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, five parts.
+- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, six parts.
 
 ## Rules on every change
 1. Bump two markers together: `BUILD` in index.html and `CACHE` in sw.js. The checks compare them.
-2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `boxes`, `screens`, `offline` (they can run side by
+2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `mark`, `boxes`, `screens`, `offline` (they can run side by
    side). All must print ALL GREEN. `screens <folder>` also saves pictures of every screen in both themes.
 3. **Public code: made-up data only.** No names, real places, real entries or photos, also not in tests, comments
    or commit messages. Import files are git-ignored; keep them outside this folder anyway.
@@ -45,7 +45,7 @@ Only `v` and `focus` are required.
 ### `tastings.json`
 `{v:1, app:'tasting-log', savedAt, entries:{id:…}, pairs:{id:…}, deleted:{id:time}}`
 - Every entry: `type` (`food` | `wine` | `spirits`), `date`, `upd`, `at` (when first logged), `what`, `where`, `who`, `out` (what stood out),
-  `again` (`yes` | `maybe` | `no`), `why`, `photos` (ids, in order). Blank fields are left out.
+  `again` (`yes` | `maybe` | `no`), `why`, `star` (`true` = remarkable; left out otherwise), `photos` (ids, in order). Blank fields are left out.
 - Food: `aroma`, `bite`, `chew`, `left`, `texture[]`, `balance`, `taste[]`, `finish`.
 - Wine: `grape`, `region`, `year`, `price`, `look`, `fam[]`, `smell[]`, `nose`, `sweet`/`acid`/`tannin`/`alcohol`/`body`
   (`low` | `medium` | `high`), `finish` (`short` | `medium` | `long`), `quality` (`simple` | `good` | `very good` | `superb`), `qwhy`.
@@ -82,3 +82,8 @@ The token is only in `tl_gh` on the phone: never in a backup, a file or an addre
 Every free-text field is a textarea that `grow()` keeps as tall as its words: on drawing, typing, opening A closer look
 and turning the phone. Never use a one-line `<input>` for words. `data-one` marks short answers: Return closes the
 keyboard, pasted line breaks become spaces. Checked by `node test-browser.js boxes`.
+
+## The mark for remarkable ones (v3, 29 Dec 2026)
+One yes/no mark, `star`, the owner's own call. Set on the card (counts on Save) or with one tap on a saved entry.
+Log has "Remarkable only", which works together with the kinds and search and stays on until tapped off or a card is saved.
+Keep it one mark: no levels, no stars out of five. Checked by `node test-browser.js mark`.

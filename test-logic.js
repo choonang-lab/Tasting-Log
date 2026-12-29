@@ -169,6 +169,15 @@ const rand = (() => { let s = 42; return (n) => { s = (s * 1103515245 + 12345) &
   const S = phone(); await pic(S, 'pkeep1'); await pic(S, 'popen1'); await pic(S, 'pjunk1'); add(S, 'food', { what: 'Pie' }, ['pkeep1']); S.T.UI.draft = { type: 'food', f: {}, photos: ['popen1'] }; await S.T.loadPhotos(); eq([...S.pics.keys()], ['pkeep1', 'popen1'], 'only photos from abandoned cards are cleared');
   const S2 = phone(); await pic(S2, 'pkeep2'); S2.keys.tl_data = '{broken'; S2.T.load(); await S2.T.loadPhotos(); eq(S2.pics.size, 1, 'nothing is cleared while the entries are unreadable');
 
+  /* ---------- the mark for remarkable ones ---------- */
+  const net5 = github(), K = phone(net5); K.connect(); const k1 = add(K, 'food', { what: 'Plum cake', star: true }).id, k2 = add(K, 'wine', { what: 'Hill Red', star: 'yes' }).id, k3 = add(K, 'food', { what: 'Toast' }).id;
+  eq([K.T.D.entries[k1].star, 'star' in K.T.D.entries[k2], 'star' in K.T.D.entries[k3]], [true, false, false], 'marked on the card; anything but true is dropped');
+  const u0 = K.T.D.entries[k2].upd, b4 = K.T.canon(Object.assign({}, K.T.D.entries[k2], { upd: 0 })); ok(K.T.setStar(k2, true) && K.T.D.entries[k2].upd > u0, 'marking a saved entry makes it the newer copy'); const k2e = Object.assign({}, K.T.D.entries[k2], { upd: 0 }); delete k2e.star; eq(K.T.canon(k2e), b4, 'and changes nothing else');
+  eq([K.T.search('', '', true).length, K.T.search('', 'wine', true).map((x) => x.what), K.T.search('toast', '', true).length, K.T.search('', '', false).length, K.T.search('remarkable').length], [2, ['Hill Red'], 0, 3, 2], 'the filter works alone, with a kind and with a word');
+  c = K.T.toCard(k1); c.f.why = 'soft'; K.T.commit(c); ok(K.T.D.entries[k1].star, 'an edit keeps the mark');
+  await K.T.ghPush(true); const K2 = phone(net5); K2.connect(); await K2.T.ghPush(true); ok(K2.T.D.entries[k1].star && K2.T.D.entries[k2].star, 'the mark is in the backup and comes back'); K.T.setNow('2027-03-21T12:00:00'); K.T.setStar(k2, false); await K.T.ghPush(true); await K2.T.ghPush(true); ok(!('star' in K2.T.D.entries[k2]) && K2.T.D.entries[k1].star, 'taking it off travels too');
+  K.setFull(true); ok(!K.T.setStar(k3, true) && !('star' in K.T.D.entries[k3]), 'a full phone: nothing half-changed'); K.setFull(false);
+
   /* ---------- the date on a card left open ---------- */
   const N = phone(); N.T.at('add'); N.T.views.add(); N.T.setNow('2027-03-21T09:00:00'); N.T.views.add(); eq(N.T.UI.draft.f.date, '2027-03-21', 'an untouched card moves on to today'); N.T.UI.draft.f.what = 'Stew'; N.T.setNow('2027-03-22T09:00:00'); N.T.views.add(); eq(N.T.UI.draft.f.date, '2027-03-21', 'a started one keeps its day');
 

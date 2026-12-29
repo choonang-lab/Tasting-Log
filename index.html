@@ -267,6 +267,11 @@ span.ph{display:flex;align-items:center;justify-content:center;text-align:center
 label.ak-btn{position:relative;overflow:hidden}
 label.ak-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 label.ak-btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+/* the mark for remarkable ones */
+.star{width:16px;height:16px;flex:none;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.on > .star,.ak-row-l > .star{fill:currentColor}
+.ak-row-l > .star{color:var(--accent);margin-right:5px}
+.mark{display:inline-flex;align-items:center;gap:7px}
 /* log */
 .row-btn{display:flex;gap:var(--space-3);align-items:center;width:100%;min-height:64px;padding:10px 0;background:none;border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer}
 .row-btn:first-child{border-top:0}
@@ -311,7 +316,7 @@ ul.how li{margin-top:6px}
 /* Tasting Log. One short card per dish or drink, with small photo copies. PUBLIC CODE: generic text only,
    never a name, a place or a real entry. Those live on the phone and in the private data repo
    (tastings.json, photos/, and plan.json, which this app only reads). See CLAUDE.md. */
-const BUILD = 'v2';
+const BUILD = 'v3';
 const W = window;
 const APP = 'tasting-log', KEY = 'tl_data', UIK = 'tl_ui', PLANK = 'tl_plan', PLANAT = 'tl_plan_at', THEME = 'tl_theme';
 const GHK = 'tl_gh', GHH = 'tl_gh_hash', GHAT = 'tl_gh_at';
@@ -435,6 +440,7 @@ function cleanEntry(e) {
   o.at = isTime(e.at) ? e.at : o.upd;
   SHARED.forEach((k) => { const v = str(e[k]).trim(); if (v) o[k] = v; });
   if (AGAIN.some((a) => a[0] === e.again)) o.again = e.again;
+  if (e.star === true) o.star = true;   /* remarkable */
   fields(e.type).forEach((f) => {
     if (f.t === 'chips') { const v = picks(e[f.k], f.o || ALLSMELLS); if (v.length) o[f.k] = v; }
     else if (f.t === 'seg') { if (f.o.some((x) => x[0] === e[f.k])) o[f.k] = e[f.k]; }
@@ -506,14 +512,17 @@ function removeEntry(id) {
 }
 const pairId = (a, b) => 'c' + hash([a, b].sort().join('+'));
 
+/* the mark on a saved entry. False if the phone is out of room: then nothing changed. */
+function setStar(id, on) { const e = Object.assign({}, D.entries[id]); if (on) e.star = true; else delete e.star; return put('entries', id, e); }
+
 /* ---------- search ---------- */
 const flat = (s) => str(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function hay(e) {
-  const v = SHARED.map((k) => e[k]).concat(e.type, nice(e.date), e.again ? 'again ' + e.again : '');
+  const v = SHARED.map((k) => e[k]).concat(e.type, nice(e.date), e.again ? 'again ' + e.again : '', e.star ? 'remarkable' : '');
   fields(e.type).forEach((f) => { const x = e[f.k]; if (!x) return; v.push(Array.isArray(x) ? x.join(' ') : f.t === 'seg' ? x + ' ' + f.l : x); });
   return flat(v.filter(Boolean).join(' \n '));
 }
-function search(q, type) { const w = flat(q).split(/\s+/).filter(Boolean); return entries().filter((e) => (!type || e.type === type) && w.every((x) => hay(e).includes(x))); }
+function search(q, type, star) { const w = flat(q).split(/\s+/).filter(Boolean); return entries().filter((e) => (!type || e.type === type) && (!star || e.star) && w.every((x) => hay(e).includes(x))); }
 
 /* ---------- compare: fixed answers are marked when they differ, free text is only shown ---------- */
 const segName = (f, v) => { const x = f.o.find((y) => y[0] === v); return x ? x[1] : ''; };
@@ -935,6 +944,9 @@ const GLYPH = {
   wine: svg('<path d="M7 3h10l-.5 6a4.5 4.5 0 0 1-9 0L7 3zM12 13.5V21M8.5 21h7"/>'),
   spirits: svg('<path d="M5 5h14l-1.5 15h-11L5 5zM5.8 12h12.4"/>')
 };
+const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>';
+const starred = (e) => (e.star ? STAR.replace('aria-hidden="true"', 'role="img" aria-label="Remarkable"') : '');
+const markBtn = (act, on, l) => `<button type="button" class="ak-chip mark${on ? ' on' : ''}" aria-pressed="${!!on}" data-act="${act}">${STAR}${l}</button>`;
 const typeName = (t) => TYPES.find((x) => x[0] === t)[1];
 const header = (eye, t) => `<header class="ak-header"><div class="ak-eyebrow">${esc(eye)}</div><h1 class="ak-title">${esc(t)}</h1></header>`;
 const card = (h, s, body) => `<section class="ak-card">${h ? `<h2 class="ak-card-h" style="margin:0">${h}</h2>` : ''}${s ? `<div class="ak-card-s">${s}</div>` : ''}${body}</section>`;
@@ -981,6 +993,7 @@ function formHtml(c, saveLabel) {
     ${area('out', 'What stood out', c.f.out, 'A smell, a texture, what it reminded you of')}
     <div class="lab">Again?</div>${segs('seg:again', AGAIN, c.f.again, 'Again?')}
     ${inp('why', 'Because', c.f.why)}
+    <div class="gap-top">${markBtn('star', c.f.star, 'Remarkable')}</div>
   </section>
   <section class="ak-card"><details data-shut="${c.type}"${shut ? '' : ' open'}><summary><span><span class="ak-card-h">A closer look</span><span class="ak-card-s" style="display:block">${DETAIL[c.type]}. All optional.</span></span></summary>${body}</details></section>
   <div><div class="msg warn" id="formmsg" role="status" style="margin:0 0 12px">${esc(MSG)}</div><button type="button" class="ak-btn wide" data-act="save">${saveLabel}</button></div>`;
@@ -997,12 +1010,14 @@ function viewAdd() {
 const placeLine = (e) => [nice(e.date), e.where].filter(Boolean).join(' · ');
 const againTag = (e) => (e.again ? `<span class="ak-tag ${e.again === 'yes' ? 'good' : 'plain'}">Again: ${e.again}</span>` : '');
 const pic = (e) => (e.photos && e.photos.length ? img(e.photos.find((p) => META.has(p)) || e.photos[0], 'thumb', '', 'Photo of ' + e.what) : `<span class="ph glyph">${GLYPH[e.type]}</span>`);
-const logRow = (e) => `<button type="button" class="row-btn" data-act="open" data-v="${e.id}">${pic(e)}<div><div class="ak-row-l">${esc(e.what)}${againTag(e)}</div><div class="ak-row-s">${esc(placeLine(e))}</div>${e.out ? `<div class="ak-row-s one">${esc(e.out)}</div>` : ''}</div></button>`;
+const logRow = (e) => `<button type="button" class="row-btn" data-act="open" data-v="${e.id}">${pic(e)}<div><div class="ak-row-l">${starred(e)}${esc(e.what)}${againTag(e)}</div><div class="ak-row-s">${esc(placeLine(e))}</div>${e.out ? `<div class="ak-row-s one">${esc(e.out)}</div>` : ''}</div></button>`;
 function logList() {
-  const all = search(UI.q || '', UI.ft || ''), any = Object.keys(D.entries).length;
+  const all = search(UI.q || '', UI.ft || '', UI.fs), any = Object.keys(D.entries).length;
   if (!any) return '<div class="small">Nothing here yet. Your first entry will show up once you save it on the Add tab.</div>';
+  if (!all.length && UI.fs && !entries().some((e) => e.star)) return '<div class="small">Nothing marked yet. Open an entry and tap Remarkable.</div>';
+  if (!all.length && UI.fs) return '<div class="small">Nothing matches. Turn off Remarkable only to see the rest.</div>';
   if (!all.length) return '<div class="small">Nothing matches. Try one word, such as a dish, a place or “crisp”.</div>';
-  return (UI.q || UI.ft ? `<div class="cap" style="margin-bottom:4px">${plural(all.length, 'entry', 'entries')} found</div>` : '') + all.slice(0, shownMany).map(logRow).join('') + (all.length > shownMany ? '<button type="button" class="link" data-act="morerows">Show more</button>' : '');
+  return (UI.q || UI.ft || UI.fs ? `<div class="cap" style="margin-bottom:4px">${plural(all.length, 'entry', 'entries')} found</div>` : '') + all.slice(0, shownMany).map(logRow).join('') + (all.length > shownMany ? '<button type="button" class="link" data-act="morerows">Show more</button>' : '');
 }
 function viewLog() {
   if (UI.edit) return '<div class="stack">' + header(typeName(UI.edit.type), 'Edit entry') + formHtml(UI.edit, 'Save changes') + `<div class="links" style="justify-content:center"><button type="button" class="link quiet" data-act="canceledit">${armed === 'canceledit' ? 'Tap again to drop your changes' : 'Cancel'}</button></div></div>`;
@@ -1010,7 +1025,7 @@ function viewLog() {
   view = null; const w = waiting(), n = Object.keys(D.entries).length;
   return '<div class="stack">' + header((n ? plural(n, 'entry', 'entries') : 'Newest first') + (w.up.length ? ' · ' + plural(w.up.length, 'photo') + ' waiting to back up' : ''), 'Log') +
     `<label class="fld" style="margin:0"><span>Search</span><input type="search" id="q" value="${esc(UI.q || '')}" placeholder="Dish, grape, place, person, word" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>` +
-    segs('ft', [['', 'All']].concat(TYPES), UI.ft || '', 'Show') + `<section class="ak-card" id="list">${logList()}</section></div>`;
+    segs('ft', [['', 'All']].concat(TYPES), UI.ft || '', 'Show') + `<div>${markBtn('fs', UI.fs, 'Remarkable only')}</div>` + `<section class="ak-card" id="list">${logList()}</section></div>`;
 }
 const kv = (l, v) => (v ? `<div class="kv"><b>${esc(l)}</b>${esc(v)}</div>` : '');
 function entryBody(e) {
@@ -1018,7 +1033,7 @@ function entryBody(e) {
 }
 function viewEntry(id) {
   const e = D.entries[id], cs = pairs().filter((c) => c.a === id || c.b === id), kin = entries().filter((x) => x.type === e.type).length > 1;
-  return '<div class="stack">' + `<div><button type="button" class="link" data-act="back">Back to the log</button>${header(typeName(e.type) + ' · ' + nice(e.date), e.what)}</div>` +
+  return '<div class="stack">' + `<div><button type="button" class="link" data-act="back">Back to the log</button>${header(typeName(e.type) + ' · ' + nice(e.date), e.what)}<div class="gap-top">${markBtn('mark', e.star, 'Remarkable')}</div></div>` +
     (e.photos ? `<div class="big">${e.photos.map((p) => img(p, 'full', '', 'Photo of ' + e.what)).join('')}</div>` : '') +
     card('', '', kv('Where', e.where) + kv('With', e.who) + entryBody(e) || '<div class="small">No notes on this one yet.</div>') +
     (cs.length ? card('Compared', '', '<div class="rows">' + cs.map((c) => { const o = D.entries[c.a === id ? c.b : c.a]; return kv('With ' + o.what, c.text); }).join('') + '</div>') : '') +
@@ -1140,7 +1155,7 @@ async function saveCard() {
   if (working) { MSG = 'Still preparing the photos. It will save in a moment.'; $('#formmsg').textContent = MSG; await addQ; if (cardNow() !== c) return; }
   const r = commit(c);
   if (r.err) { MSG = r.err; $('#formmsg').textContent = MSG; const el = r.at && document.getElementById(r.at); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); toast(r.err.replace(/\.$/, '')); } return; }
-  UI[editing ? 'edit' : 'draft'] = null; if (!editing) UI.last = c.type; UI.q = ''; UI.ft = ''; saveUI();
+  UI[editing ? 'edit' : 'draft'] = null; if (!editing) UI.last = c.type; UI.q = ''; UI.ft = ''; UI.fs = false; saveUI();
   go('log', editing ? r.id : null); toast(editing ? 'Changes saved' : 'Saved');
   for (const p of c.photos) { try { await setMeta(p, { draft: false }); } catch (e) {} }
   await dropPhotos(r.gone);
@@ -1163,11 +1178,17 @@ function wire() {
       const c = cardNow(), k = t.dataset.k, l = c.f[k] || [], on = !l.includes(v); c.f[k] = on ? l.concat(v) : l.filter((x) => x !== v); kept();
       t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); if (k === 'fam') $('#smells').innerHTML = smellChips(c); return;
     }
+    if (a === 'star' || a === 'mark') {   /* on the card it waits for Save; on a saved entry it counts at once */
+      const c = a === 'star' && cardNow(), on = !(c ? c.f : D.entries[view]).star;
+      if (c) { c.f.star = on; kept(); } else if (!setStar(view, on)) return toast('This phone is out of room, so it was not saved');
+      t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); if (!c) toast(on ? 'Marked as remarkable' : 'Mark removed'); return;
+    }
     if (a === 'type') { cardNow().type = v; saveUI(); return render(); }
     if (a === 'save') return saveCard();
     if (a === 'clear') { if (!arm('clear', t, 'Tap again to clear this card')) return; const c = UI.draft; UI.draft = null; saveUI(); letGo(c); go('add'); return toast('Cleared'); }
     if (a === 'unphoto') { if (!arm(v, t, 'Tap again')) return; const c = cardNow(); c.photos = c.photos.filter((p) => p !== v); saveUI(); letGo({ photos: [v] }); return drawPhotos(); }
     if (a === 'ft') { UI.ft = v; shownMany = 40; saveUI(); return render(); }
+    if (a === 'fs') { UI.fs = !UI.fs; shownMany = 40; saveUI(); return render(); }
     if (a === 'morerows') { shownMany += 40; $('#list').innerHTML = logList(); return hydrate(); }
     if (a === 'open') return go('log', v);
     if (a === 'back') return go('log');
@@ -1215,7 +1236,7 @@ function wire() {
 }
 function kept() { if (!saveUI()) { MSG = 'This phone is out of room, so the card is not being kept as you type. Save it now or free some space.'; const m = $('#formmsg'); if (m) m.textContent = MSG; } }
 
-W.TL = { get D() { return D; }, set D(v) { D = v; }, get UI() { return UI; }, META, blank, load, save, cleanEntry, mergeInto, mergeIn, put, removeEntry, commit, toCard, newCard, entries, pairs, pairId, search, compare, canon, SCHEMA, FOCUS, PAIRS,
+W.TL = { get D() { return D; }, set D(v) { D = v; }, get UI() { return UI; }, META, blank, load, save, cleanEntry, mergeInto, mergeIn, put, setStar, removeEntry, commit, toCard, newCard, entries, pairs, pairId, search, compare, canon, SCHEMA, FOCUS, PAIRS,
   cleanPlan, plan, focusList, DEFAULT_PLAN, memPick, backupObj, fileParts, restoreText, isAppRepo, repoName, ghPush, photoSync, planFetch, waiting, phLine, stripJpeg, isJpeg, fit, shrink, addPhoto, dropPhotos, loadPhotos, sweep, usedPhotos,
   idb, setStore: (s) => { store = s; }, setKeep: (f) => { keepFull = f; }, setGap: (n) => { GAP = n; }, ghMsg: () => ghMsg, setNow: (d) => { NOW = d; }, forget: () => notThere.clear(), go, render, BUILD,
   views: { add: viewAdd, log: viewLog, compare: viewCompare, learn: viewLearn, more: viewMore }, at: (t, v) => { tab = t; view = v || null; } };

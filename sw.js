@@ -2,7 +2,7 @@
    Bump CACHE together with BUILD in index.html on every release.
    Own files: network first (fresh online, cached offline). Icons and the title font: cache first.
    api.github.com is never touched. Only this app's own old caches are cleared. */
-const CACHE = 'tl-v2';
+const CACHE = 'tl-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
