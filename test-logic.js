@@ -61,7 +61,7 @@ const rand = (() => { let s = 42; return (n) => { s = (s * 1103515245 + 12345) &
   /* ---------- markers, privacy, shell ---------- */
   const A = phone();
   eq('tl-' + A.T.BUILD, read('sw.js').match(/CACHE = '([^']+)'/)[1], 'BUILD and CACHE move together');
-  ok(!/https?:\/\/(?!fonts\.|api\.github|(www\\?\.)?github|www\.w3)/.test(html.replace(/github\\\.com/g, '')), 'no other outside service');
+  ok(!/https?:\/\/(?!fonts\.|api\.github|(www\\?\.)?github|www\.w3|www\.google\.com\/maps\/search\/\?api=1&query=)/.test(html.replace(/github\\\.com/g, '')), 'no other outside service');
   ok(!/\p{Extended_Pictographic}/u.test(html), 'no emoji');
   ok(!/streak|out of 100/i.test(html), 'no streaks, no scores');
   Object.entries(A.T.views).forEach(([k, f]) => { A.T.at(k); const h = f(); ok(h.length > 200 && !/undefined|NaN|\[object/.test(h), 'empty ' + k + ' screen renders'); });
@@ -177,6 +177,10 @@ const rand = (() => { let s = 42; return (n) => { s = (s * 1103515245 + 12345) &
   c = K.T.toCard(k1); c.f.why = 'soft'; K.T.commit(c); ok(K.T.D.entries[k1].star, 'an edit keeps the mark');
   await K.T.ghPush(true); const K2 = phone(net5); K2.connect(); await K2.T.ghPush(true); ok(K2.T.D.entries[k1].star && K2.T.D.entries[k2].star, 'the mark is in the backup and comes back'); K.T.setNow('2027-03-21T12:00:00'); K.T.setStar(k2, false); await K.T.ghPush(true); await K2.T.ghPush(true); ok(!('star' in K2.T.D.entries[k2]) && K2.T.D.entries[k1].star, 'taking it off travels too');
   K.setFull(true); ok(!K.T.setStar(k3, true) && !('star' in K.T.D.entries[k3]), 'a full phone: nothing half-changed'); K.setFull(false);
+
+  /* ---------- the map link ---------- */
+  eq(A.T.mapUrl(' Café Nord & Sons  #2 '), 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Nord%20%26%20Sons%20%232', 'the place, safely packed into a link'); eq(['Home', 'at home', 'My office', 'Work', '', ' ', undefined].map(A.T.mapUrl), Array(7).fill(''), 'no link for home, work or a blank'); ok(A.T.mapUrl('Homely Kitchen') && A.T.mapUrl('Home Bakery') && A.T.mapUrl('小店'), 'but real places that sound like it get one');
+  const mp = add(A, 'food', { what: 'Bun', where: '"><img src=x onerror=1>' }).id; A.T.at('log', mp); const mh = A.T.views.log(); ok(!/<img src=x/.test(mh) && /rel="noopener noreferrer"/.test(mh), 'odd characters stay words; Google is not told which page it came from'); const hm = add(A, 'food', { what: 'Egg', where: 'Home' }).id; A.T.at('log', hm); ok(!/google/.test(A.T.views.log()) && />Home</.test(A.T.views.log()), 'home is shown as plain words');
 
   /* ---------- the date on a card left open ---------- */
   const N = phone(); N.T.at('add'); N.T.views.add(); N.T.setNow('2027-03-21T09:00:00'); N.T.views.add(); eq(N.T.UI.draft.f.date, '2027-03-21', 'an untouched card moves on to today'); N.T.UI.draft.f.what = 'Stew'; N.T.setNow('2027-03-22T09:00:00'); N.T.views.add(); eq(N.T.UI.draft.f.date, '2027-03-21', 'a started one keeps its day');

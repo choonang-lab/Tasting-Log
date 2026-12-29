@@ -9,11 +9,11 @@ is the only record: never suggest keeping both. Each week Claude reads the new e
 ## Files
 - `index.html`: the app. Tabs: Add · Log · Compare · Learn · More. One bare inline `<script>`; other script tags carry an id.
 - `sw.js` (network first; icons and title font cache first; clears only `tl-` caches), `manifest.json`, icons.
-- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, six parts.
+- `test-logic.js`: no browser, fake GitHub. `test-browser.js`: real headless Chrome, seven parts.
 
 ## Rules on every change
 1. Bump two markers together: `BUILD` in index.html and `CACHE` in sw.js. The checks compare them.
-2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `mark`, `boxes`, `screens`, `offline` (they can run side by
+2. Run `node test-logic.js` and `node test-browser.js photos`, `flow`, `mark`, `map`, `boxes`, `screens`, `offline` (they can run side by
    side). All must print ALL GREEN. `screens <folder>` also saves pictures of every screen in both themes.
 3. **Public code: made-up data only.** No names, real places, real entries or photos, also not in tests, comments
    or commit messages. Import files are git-ignored; keep them outside this folder anyway.
@@ -21,7 +21,8 @@ is the only record: never suggest keeping both. Each week Claude reads the new e
    (light `#5C6118` / soft `#EDEFD6`, dark `#C5CB78` / soft `#2C2F19`).
 5. Never rename the repo once it is live: the address is where the iPhone keeps the data.
 6. Publish or push only on the owner's OK.
-7. Left out on purpose: streaks, daily reminders, scores out of 100, a Today link, accounts, outside services, AI calls.
+7. Left out on purpose: streaks, daily reminders, scores out of 100, a Today link, accounts, outside services (one owner-approved exception: the
+   Google Maps link below), AI calls.
    Wine headings are general tasting terms in our own words: never copy a wine school's text or suggest a link to one.
 
 ## Private data repo: `tasting-log-data`
@@ -87,3 +88,8 @@ keyboard, pasted line breaks become spaces. Checked by `node test-browser.js box
 One yes/no mark, `star`, the owner's own call. Set on the card (counts on Save) or with one tap on a saved entry.
 Log has "Remarkable only", which works together with the kinds and search and stays on until tapped off or a card is saved.
 Keep it one mark: no levels, no stars out of five. Checked by `node test-browser.js mark`.
+
+## The map link (v4, 29 Dec 2026)
+"Open in Google Maps" under Where on a saved entry: an ordinary search link made from the words in Where. No key, no
+extra field, nothing stored, nothing sent until it is tapped. None for home or work. Wrong branch? The owner adds the
+area to Where. Checked by `node test-browser.js map`.

@@ -222,6 +222,7 @@ body{min-height:100vh}
 .ak-line{margin-top:0;font-size:16px;font-weight:600;width:100%;text-align:left;border-top:0;border-right:0;border-bottom:0;cursor:pointer}
 .link{background:none;border:0;padding:0;min-height:var(--tap-min);min-width:var(--tap-min);font-size:14px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
 .link.quiet{color:var(--muted);font-weight:500}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
 .links{display:flex;gap:var(--space-6);flex-wrap:wrap}
 .msg{margin-top:var(--space-3);padding:10px 12px;border-radius:var(--radius-md);font-size:14px;background:var(--surface-2);color:var(--ink-2);overflow-wrap:anywhere}
 .msg:empty{display:none}
@@ -316,7 +317,7 @@ ul.how li{margin-top:6px}
 /* Tasting Log. One short card per dish or drink, with small photo copies. PUBLIC CODE: generic text only,
    never a name, a place or a real entry. Those live on the phone and in the private data repo
    (tastings.json, photos/, and plan.json, which this app only reads). See CLAUDE.md. */
-const BUILD = 'v3';
+const BUILD = 'v4';
 const W = window;
 const APP = 'tasting-log', KEY = 'tl_data', UIK = 'tl_ui', PLANK = 'tl_plan', PLANAT = 'tl_plan_at', THEME = 'tl_theme';
 const GHK = 'tl_gh', GHH = 'tl_gh_hash', GHAT = 'tl_gh_at';
@@ -1028,6 +1029,10 @@ function viewLog() {
     segs('ft', [['', 'All']].concat(TYPES), UI.ft || '', 'Show') + `<div>${markBtn('fs', UI.fs, 'Remarkable only')}</div>` + `<section class="ak-card" id="list">${logList()}</section></div>`;
 }
 const kv = (l, v) => (v ? `<div class="kv"><b>${esc(l)}</b>${esc(v)}</div>` : '');
+/* a plain search link made from the words in Where: nothing is stored, and nothing leaves the phone until it is tapped */
+const atHome = (s) => /^(at |my |the |our )*(home|house|office|work)$/.test(flat(s).trim());
+const mapUrl = (s) => (str(s).trim() && !atHome(s) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(str(s).trim().replace(/\s+/g, ' ')) : '');
+const whereRow = (s) => (mapUrl(s) ? `<div class="kv"><b>Where</b>${esc(s)}<br><a class="link" href="${esc(mapUrl(s))}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>` : kv('Where', s));
 function entryBody(e) {
   return kv('What stood out', e.out) + (e.again || e.why ? kv('Again?', [e.again ? segName({ o: AGAIN }, e.again) : '', e.why].filter(Boolean).join(': ')) : '') + fields(e.type).map((f) => kv(f.s || f.l, shown(f, e[f.k]))).join('');
 }
@@ -1035,7 +1040,7 @@ function viewEntry(id) {
   const e = D.entries[id], cs = pairs().filter((c) => c.a === id || c.b === id), kin = entries().filter((x) => x.type === e.type).length > 1;
   return '<div class="stack">' + `<div><button type="button" class="link" data-act="back">Back to the log</button>${header(typeName(e.type) + ' · ' + nice(e.date), e.what)}<div class="gap-top">${markBtn('mark', e.star, 'Remarkable')}</div></div>` +
     (e.photos ? `<div class="big">${e.photos.map((p) => img(p, 'full', '', 'Photo of ' + e.what)).join('')}</div>` : '') +
-    card('', '', kv('Where', e.where) + kv('With', e.who) + entryBody(e) || '<div class="small">No notes on this one yet.</div>') +
+    card('', '', whereRow(e.where) + kv('With', e.who) + entryBody(e) || '<div class="small">No notes on this one yet.</div>') +
     (cs.length ? card('Compared', '', '<div class="rows">' + cs.map((c) => { const o = D.entries[c.a === id ? c.b : c.a]; return kv('With ' + o.what, c.text); }).join('') + '</div>') : '') +
     `<div class="ak-btns two"><button type="button" class="ak-btn" data-act="edit" data-v="${id}">Edit</button>${kin ? `<button type="button" class="ak-btn ghost" data-act="cmpwith" data-v="${id}">Compare</button>` : ''}</div>` +
     (armed === id ? `<section class="ak-card"><div class="ak-card-h">Delete this entry?</div><div class="ak-card-s">It goes from this phone${e.photos ? ' with its photos' : ''}${cs.length ? ' and its comparisons' : ''}, and it won’t come back from a backup.${e.photos && ghOn() ? ' Photo files already sent stay in your private repo.' : ''}</div><div class="ak-btns two gap-top"><button type="button" class="ak-btn danger" data-act="delete" data-v="${id}">Delete</button><button type="button" class="ak-btn ghost" data-act="keep">Keep it</button></div></section>`
@@ -1236,7 +1241,7 @@ function wire() {
 }
 function kept() { if (!saveUI()) { MSG = 'This phone is out of room, so the card is not being kept as you type. Save it now or free some space.'; const m = $('#formmsg'); if (m) m.textContent = MSG; } }
 
-W.TL = { get D() { return D; }, set D(v) { D = v; }, get UI() { return UI; }, META, blank, load, save, cleanEntry, mergeInto, mergeIn, put, setStar, removeEntry, commit, toCard, newCard, entries, pairs, pairId, search, compare, canon, SCHEMA, FOCUS, PAIRS,
+W.TL = { get D() { return D; }, set D(v) { D = v; }, get UI() { return UI; }, META, blank, load, save, cleanEntry, mergeInto, mergeIn, put, setStar, mapUrl, removeEntry, commit, toCard, newCard, entries, pairs, pairId, search, compare, canon, SCHEMA, FOCUS, PAIRS,
   cleanPlan, plan, focusList, DEFAULT_PLAN, memPick, backupObj, fileParts, restoreText, isAppRepo, repoName, ghPush, photoSync, planFetch, waiting, phLine, stripJpeg, isJpeg, fit, shrink, addPhoto, dropPhotos, loadPhotos, sweep, usedPhotos,
   idb, setStore: (s) => { store = s; }, setKeep: (f) => { keepFull = f; }, setGap: (n) => { GAP = n; }, ghMsg: () => ghMsg, setNow: (d) => { NOW = d; }, forget: () => notThere.clear(), go, render, BUILD,
   views: { add: viewAdd, log: viewLog, compare: viewCompare, learn: viewLearn, more: viewMore }, at: (t, v) => { tab = t; view = v || null; } };

@@ -1,5 +1,5 @@
 /* Checks in real Chrome (headless, its own empty profile): made-up data and drawn pictures only.
-     node test-browser.js photos | flow | mark | boxes [folder for pictures] | screens [folder for pictures] | offline
+     node test-browser.js photos | flow | mark | map | boxes [folder for pictures] | screens [folder for pictures] | offline
    Run one part at a time; each takes well under a minute. Each must print ALL GREEN. */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), { spawn } = require('child_process');
@@ -106,6 +106,11 @@ const MEASURE = `(() => { const out = []; if (document.documentElement.scrollWid
         r = await run(`document.querySelector('[data-tab=add]').click(); const fresh = document.querySelector('[data-act=star]').getAttribute('aria-pressed'); type('[data-f=what]', 'Toast'); tap('Save'); document.querySelector('[data-tab=add]').click(); tap('Wine', '.ak-seg'); type('[data-f=what]', 'Hill Red'); tap('Save'); return { fresh, n: $$('.row-btn').length };`); eq(r, { fresh: 'false', n: 3 }, 'a new card starts unmarked');
         r = await run(`$$('.row-btn').find((b) => /Hill Red/.test(b.textContent)).click(); document.querySelector('[data-act=mark] path').dispatchEvent(new MouseEvent('click', { bubbles: true })); const on = document.querySelector('[data-act=mark]').classList.contains('on'); tap('Back'); tap('Remarkable only'); const names = $$('.row-btn .ak-row-l').map((x) => x.textContent), found = document.querySelector('#list').textContent; tap('Food', '.ak-seg'); const food = $$('.row-btn').length; tap('Spirits', '.ak-seg'); const none = document.querySelector('#list').textContent; tap('All', '.ak-seg'); return { on, names, found: /2 entries found/.test(found), food, none: /Nothing matches/.test(none) };`); eq(r, { on: true, names: ['Hill Red', 'Plum cake'], found: true, food: 1, none: true }, 'marked in one tap on a saved entry; the filter works with the kinds');
         await open(); r = await run(`document.querySelector('[data-tab=log]').click(); const kept = $$('.row-btn').length; $$('.row-btn')[0].click(); tap('Remarkable'); tap('Back'); const after = $$('.row-btn').length; $$('.row-btn')[0].click(); tap('Remarkable'); tap('Back'); const empty = document.querySelector('#list').textContent; tap('Remarkable only'); return { kept, after, empty, all: $$('.row-btn').length, stars: TL.entries().filter((e) => 'star' in e).length };`); eq(r, { kept: 2, after: 1, empty: 'Nothing marked yet. Open an entry and tap Remarkable.', all: 3, stars: 0 }, 'the filter stays on after closing the app; taking marks off; the empty list says what to do');
+      },
+      /* the map link under Where */
+      async map() {
+        const r = await run(`type('[data-f=what]', 'Plum cake'); type('[data-f=where]', 'Hill & Dale Bakery'); tap('Save'); $$('.row-btn')[0].click(); const a = $$('#main a'), l = a[0], b = l.getBoundingClientRect(); let hit = null; document.addEventListener('click', (e) => { hit = e.target === l && !e.defaultPrevented; e.preventDefault(); }, { once: true }); l.click(); return { n: a.length, t: l.textContent, h: l.href, tall: b.height >= 44, blank: l.target, hit, still: document.querySelector('.ak-title').textContent, calls: performance.getEntriesByType('resource').filter((x) => /google\\.com/.test(x.name)).length };`);
+        eq(r, { n: 1, t: 'Open in Google Maps', h: 'https://www.google.com/maps/search/?api=1&query=Hill%20%26%20Dale%20Bakery', tall: true, blank: '_blank', hit: true, still: 'Plum cake', calls: 0 }, 'one link, easy to tap, opens outside the app, and nothing goes to Google before the tap');
       },
       /* every box you can write in shows all of its words */
       async boxes() {
